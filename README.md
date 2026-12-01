@@ -1,0 +1,29 @@
+# MyInsure web portal prototype
+
+A high-fidelity, interactive prototype of the MyInsure web portal, built from the "Web Portal" Figma file (Prototype 3). It covers Home and Policy details, and includes a Design notes view.
+
+Everything is in `index.html`: one self-contained page with no build step. Open it in a browser. Inter is loaded from Google Fonts.
+
+## Views
+
+- `#overview`: Home dashboard with stat cards, policy cards and a Cards/Timeline switch
+- `#policy-hm-0047193`: Policy details (any policy id works)
+- `#design-notes`: type scale, colour tokens with contrast, motion tokens, design-system additions and an interaction checklist
+
+## Interactions (tested at 1440 px)
+
+1. Progress bars fill once on load, left to right, 80 ms apart, over 800 ms with ease-out.
+2. Dock-style magnification on card hover and keyboard focus (1.04 for the card, 1.015 for its neighbours). It uses transforms only, so nothing else moves.
+3. The policy card icon slides up once on hover or focus.
+4. The header search expands across the header, with recent searches and suggestions. Press / to open it; Esc or a click outside closes it.
+5. A month-scrollable timeline: wheel, trackpad, drag, buttons or arrow keys. It snaps to months and opens centred on the current month.
+6. A shared-element transition from a policy card to Policy details: the card, icon, title and progress bar move into the page header. Back reverses it.
+
+Motion respects `prefers-reduced-motion`.
+
+## Notes
+
+- Sample data only, no customer data. The prototype date is fixed at 30 Nov 2026.
+- Dates are shown as "06 Nov 2026" and amounts as €1,234.56.
+- Jira: none yet.
+- Laferla Insurance Agency Limited is regulated by the MFSA as an insurance agent. The exact disclaimer wording should be checked against org canon before any external use.
