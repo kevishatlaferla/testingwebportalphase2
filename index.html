@@ -268,13 +268,13 @@ kbd{font:500 12px/16px Inter,sans-serif;padding:2px 6px;border-radius:6px;backgr
 .cd-key{display:inline-block;width:12px;height:12px;border-radius:50%}
 .cd-key.att{background:var(--mint)}
 .cd-key.now{background:var(--forest)}
-.cd-key.sel{box-shadow:inset 0 0 0 2px var(--forest)}
 .cal-b{display:grid;grid-template-columns:minmax(0,1fr) 340px}
-.cal-months{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;padding:24px 28px 28px}
+.cal-months{padding:24px 28px 28px}
+.cm{max-width:none}
 .cm-t{margin-bottom:16px;color:var(--ink)}
-.cm-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:6px;justify-items:center}
-.cm-wd{text-decoration:none;color:var(--text-3);padding-bottom:8px}
-.cd{position:relative;width:44px;height:44px;border-radius:50%;border:0;background:none;padding:0;display:grid;place-items:center;font-size:14px;line-height:22px;color:var(--ink);font-variant-numeric:tabular-nums;transition:background var(--dur-fast) ease,box-shadow var(--dur-fast) ease,transform var(--dur-fast) ease}
+.cm-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:8px;justify-items:center}
+.cm-wd{text-decoration:none;color:var(--text-3);padding-bottom:8px;font-size:14px;line-height:20px}
+.cd{position:relative;width:52px;height:52px;border-radius:50%;border:0;background:none;padding:0;display:grid;place-items:center;font-family:Inter,system-ui,sans-serif;font-size:18px;line-height:24px;font-weight:400;letter-spacing:-0.2px;color:var(--ink);transition:background var(--dur-fast) ease,box-shadow var(--dur-fast) ease,transform var(--dur-fast) ease}
 .cd:hover{background:var(--surface-2)}
 .cd:focus-visible{box-shadow:var(--focus);border-radius:50%}
 .cd.past{color:var(--text-3)}
@@ -282,9 +282,8 @@ kbd{font:500 12px/16px Inter,sans-serif;padding:2px 6px;border-radius:6px;backgr
 .cd.att:hover,.cd.att:focus-visible{transform:scale(1.08);background:var(--mint)}
 .cd.now{background:var(--forest);color:#fff;font-weight:600}
 .cd.now.att{box-shadow:inset 0 0 0 3px var(--mint)}
-.cd.sel{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--forest)}
-.cd.sel:focus-visible{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--cyan)}
-.cd-dots{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);display:flex;gap:2px}
+.cd.sel:not(.att):not(.now){background:var(--surface-2)}
+.cd-dots{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);display:flex;gap:2px}
 .cd-dots b{width:4px;height:4px;border-radius:50%;background:var(--forest)}
 .cal-side{border-left:1px solid var(--line);background:var(--surface-2);padding:24px 20px}
 .cs-w{color:var(--text-3)}
@@ -297,7 +296,7 @@ kbd{font:500 12px/16px Inter,sans-serif;padding:2px 6px;border-radius:6px;backgr
 .cs-tx small{display:block;color:var(--text-3)}
 .cs-e{color:var(--text-3);margin-top:12px}
 @media (max-width:1100px){.cal-b{grid-template-columns:minmax(0,1fr)}.cal-side{border-left:0;border-top:1px solid var(--line)}}
-@media (max-width:720px){.cal-months{grid-template-columns:minmax(0,1fr);gap:24px;padding:20px 12px}.cd{width:40px;height:40px}}
+@media (max-width:720px){.cal-months{padding:20px 12px}.cd{width:40px;height:40px;font-size:16px}}
 
 /* ---------- policy details ---------- */
 .back{display:inline-flex;align-items:center;gap:6px;margin:20px 0 0 -8px;padding:6px 10px 6px 6px;border-radius:8px;text-decoration:none;color:var(--text);font-size:14px;line-height:20px;font-weight:500}
@@ -536,7 +535,7 @@ kbd{font:500 12px/16px Inter,sans-serif;padding:2px 6px;border-radius:6px;backgr
           <li><b>Header search</b> collapsed, expanded and panel states with recent searches, suggested actions and live policy matches (ARIA combobox).</li>
           <li><b>Timeline</b> lane, term bar (solid elapsed, tinted ahead), four event markers (start, payment, renewal, claim), Today marker, and an upcoming-renewal highlight with a halo and label.</li>
           <li><b>Policy hero as the big term bar</b> the Figma header is the policy's progress bar: grey track, Mint fill sized to the share of the term elapsed (the same value as the card's bar), 8 px corners like the card's bar, and days left on the right edge. The card's bar expands into it.</li>
-          <li><b>Calendar</b> two months side by side with a selected-date panel. Dates that need attention (payments due, renewals, expiring policies) are filled with Product/Interactive/Interactive Accent #9FD89F; today is Forest Green; the selected date has a Forest ring. Hover or keyboard focus on a highlighted date shows its details; the arrow keys, Page Up and Page Down, and the month buttons move around.</li>
+          <li><b>Calendar</b> one month at a time with a selected-date panel; day numbers in Inter 18 px. Dates that need attention (payments due, renewals, expiring policies) are filled with Product/Interactive/Interactive Accent #9FD89F; today is Forest Green; a selected plain date gets a light grey fill. Hover or keyboard focus on a highlighted date shows its details; the arrow keys, Page Up and Page Down, and the month buttons move around.</li>
           <li><b>Panel, definition list, payments rows, document row, popover menu and toast</b> as reusable patterns.</li>
           <li><b>Stat card glow</b> as a CSS radial gradient on Forest Green, replacing the bitmap fill.</li>
         </ol>
@@ -811,7 +810,7 @@ addEventListener('scroll',hideTip,{passive:true,capture:true});
 const MONF=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const WDS=[['M','Monday'],['T','Tuesday'],['W','Wednesday'],['T','Thursday'],['F','Friday'],['S','Saturday'],['S','Sunday']];
 const keyOf=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
-const CAL_MIN=new Date(2026,0,1),CAL_MAX=new Date(2027,10,1);
+const CAL_MIN=new Date(2026,0,1),CAL_MAX=new Date(2027,11,1);
 st.cal={m0:new Date(TODAY.getFullYear(),TODAY.getMonth(),1),sel:null,focus:null};
 function attention(){const m={};
   P.filter(match).forEach(p=>events(p).forEach(ev=>{
@@ -825,8 +824,8 @@ function attention(){const m={};
 function calTipHTML(list){return list.slice(0,4).map(i=>`<span>${esc(i.label)} · ${esc(i.p.name)}${i.amt?' · '+eur(i.amt):''}</span>`).join('')+(list.length>4?`<span>+${list.length-4} more</span>`:'');}
 function renderCal(anim){
   const box=$('#cal');if(!box)return;const att=attention();
-  if(!st.cal.sel){const next=Object.keys(att).sort()[0];st.cal.sel=next||keyOf(TODAY);}
-  const m0=st.cal.m0,m1=new Date(m0.getFullYear(),m0.getMonth()+1,1);
+  if(!st.cal.sel)st.cal.sel=keyOf(TODAY);
+  const m0=st.cal.m0;
   const month=m=>{const y=m.getFullYear(),mo=m.getMonth(),n=new Date(y,mo+1,0).getDate(),lead=(m.getDay()+6)%7;
     let cells=WDS.map(([a,f])=>`<abbr class="cm-wd t-cap" title="${f}" role="columnheader">${a}</abbr>`).join('');
     for(let i=0;i<lead;i++)cells+=`<span class="cd-gap" role="gridcell"></span>`;
@@ -837,9 +836,9 @@ function renderCal(anim){
     return `<div class="cm"><h3 class="t-h3 cm-t">${MONF[mo]} ${y}</h3><div class="cm-g" role="grid" aria-label="${MONF[mo]} ${y}">${cells}</div></div>`;};
   const sd=D(st.cal.sel),sl=att[st.cal.sel]||[];
   box.innerHTML=`<div class="cal-h"><h2 class="t-h2" id="h-cal">Calendar</h2>
-     <div class="legend t-bs"><span><i class="cd-key att"></i>Needs attention</span><span><i class="cd-key now"></i>Today</span><span><i class="cd-key sel"></i>Selected</span></div>
+     <div class="legend t-bs"><span><i class="cd-key att"></i>Needs attention</span><span><i class="cd-key now"></i>Today</span></div>
      <div class="cal-nav"><button class="lnk" type="button" id="calToday">Today</button><button class="nav-b" type="button" id="calPrev" aria-label="Previous month"${m0<=CAL_MIN?' disabled':''}>${ic('arrow-left-s-line')}</button><button class="nav-b" type="button" id="calNext" aria-label="Next month"${m0>=CAL_MAX?' disabled':''}>${ic('arrow-right-s-line')}</button></div></div>
-    <div class="cal-b"><div class="cal-months" id="calMonths">${month(m0)}${month(m1)}</div>
+    <div class="cal-b"><div class="cal-months" id="calMonths">${month(m0)}</div>
      <aside class="cal-side" aria-live="polite" aria-labelledby="calSel"><p class="t-cap cs-w">${WDS[(sd.getDay()+6)%7][1]}${st.cal.sel===keyOf(TODAY)?', today':''}</p><h3 class="t-h2 num" id="calSel">${fmt(sd)}</h3>
       ${sl.length?`<ul class="cs-l">${sl.map(i=>`<li class="cs-i"><span class="oi">${ic(i.p.icon)}</span><span class="cs-tx"><b class="t-label">${esc(i.label)}</b><small class="t-bs">${esc(i.p.name)}</small></span>${i.amt?`<span class="t-label num">${eur(i.amt)}</span>`:''}</li>`).join('')}</ul>`:`<p class="t-bm cs-e">Nothing needs attention on this date.</p>`}</aside></div>`;
   const btns=$$('.cd',box);const fk=st.cal.focus&&$(`.cd[data-k="${st.cal.focus}"]`,box)?st.cal.focus:($(`.cd[data-k="${st.cal.sel}"]`,box)?st.cal.sel:btns[0].dataset.k);
