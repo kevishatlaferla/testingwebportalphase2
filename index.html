@@ -260,21 +260,20 @@ kbd{font:500 12px/16px Inter,sans-serif;padding:2px 6px;border-radius:6px;backgr
 .tip.on{opacity:1;transform:none}
 .tip b{display:block;font-weight:600}
 .tip span{display:block;color:#cfe9cf}
-.cal-sec{max-width:720px;margin:28px auto 0}
-.cal{display:flex;flex-direction:column;aspect-ratio:1/1;border:1px solid var(--line);border-radius:var(--r-16);background:#fff;box-shadow:var(--elev-1);overflow:clip}
-.cal-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:16px 28px;border-bottom:1px solid var(--line)}
-.cal-h .legend{margin-left:auto}
-.cal-nav{display:flex;align-items:center;gap:10px}
+.cal-sec{max-width:560px;margin:28px auto 0}
+.cal-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:12px}
 .cd-key{display:inline-block;width:12px;height:12px;border-radius:50%}
 .cd-key.att{background:var(--mint)}
 .cd-key.now{background:var(--forest)}
-.cal-b{flex:1;display:flex;flex-direction:column}
-.cal-months{flex:1;display:flex;padding:20px 24px 20px}
-.cm{width:100%;display:flex;flex-direction:column}
-.cm-t{margin-bottom:32px;color:var(--ink);text-align:center}
-.cm-g{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:auto;grid-auto-rows:1fr;justify-items:center;align-items:center}
-.cm-wd{text-decoration:none;color:var(--text-3);font-size:14px;line-height:20px;align-self:end;padding-bottom:4px}
-.cd{position:relative;width:52px;height:52px;border-radius:50%;border:0;background:none;padding:0;display:grid;place-items:center;font-family:Inter,system-ui,sans-serif;font-size:18px;line-height:24px;font-weight:400;letter-spacing:-0.2px;color:var(--ink);transition:background var(--dur-fast) ease,box-shadow var(--dur-fast) ease,transform var(--dur-fast) ease}
+.cal{aspect-ratio:1/1;display:flex;flex-direction:column;padding:20px;border:1px solid var(--line);border-radius:var(--r-16);background:#fff;box-shadow:var(--elev-1)}
+.cal-mh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.cm-t{color:var(--ink)}
+.cal-nav{display:flex;align-items:center;gap:10px}
+.cm-g{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:auto repeat(6,minmax(0,1fr));justify-items:center;align-items:center}
+.cm-wd{text-decoration:none;color:var(--text-3);font-size:14px;line-height:20px;padding-bottom:6px}
+.cd,.cd-out{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-family:Inter,system-ui,sans-serif;font-size:18px;line-height:24px;font-weight:400;letter-spacing:-0.2px}
+.cd{position:relative;border:0;background:none;padding:0;color:var(--ink);transition:background var(--dur-fast) ease,box-shadow var(--dur-fast) ease,transform var(--dur-fast) ease}
+.cd-out{color:#c4c6c4}
 .cd:hover{background:var(--surface-2)}
 .cd:focus-visible{box-shadow:var(--focus);border-radius:50%}
 .cd.past{color:var(--text-3)}
@@ -285,7 +284,7 @@ kbd{font:500 12px/16px Inter,sans-serif;padding:2px 6px;border-radius:6px;backgr
 .cd.sel:not(.att):not(.now){background:var(--surface-2)}
 .cd-dots{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);display:flex;gap:2px}
 .cd-dots b{width:4px;height:4px;border-radius:50%;background:var(--forest)}
-.cal-side{flex:none;border-top:1px solid var(--line);background:var(--surface-2);padding:24px 28px 28px}
+.cal-side{margin-top:12px;border:1px solid var(--line);border-radius:var(--r-16);background:var(--surface-2);padding:20px 24px}
 .cs-w{color:var(--text-3)}
 .cs-l{list-style:none;margin:12px 0 0;padding:0}
 .cs-i{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #e0e0e0}
@@ -295,7 +294,7 @@ kbd{font:500 12px/16px Inter,sans-serif;padding:2px 6px;border-radius:6px;backgr
 .cs-tx b{display:block;color:var(--ink)}
 .cs-tx small{display:block;color:var(--text-3)}
 .cs-e{color:var(--text-3);margin-top:12px}
-@media (max-width:720px){.cal-months{padding:16px 8px}.cd{width:40px;height:40px;font-size:16px}}
+@media (max-width:600px){.cal{padding:12px}.cd,.cd-out{width:38px;height:38px;font-size:16px}}
 
 /* ---------- policy details ---------- */
 .back{display:inline-flex;align-items:center;gap:6px;margin:20px 0 0 -8px;padding:6px 10px 6px 6px;border-radius:8px;text-decoration:none;color:var(--text);font-size:14px;line-height:20px;font-weight:500}
@@ -534,7 +533,7 @@ kbd{font:500 12px/16px Inter,sans-serif;padding:2px 6px;border-radius:6px;backgr
           <li><b>Header search</b> collapsed, expanded and panel states with recent searches, suggested actions and live policy matches (ARIA combobox).</li>
           <li><b>Timeline</b> lane, term bar (solid elapsed, tinted ahead), four event markers (start, payment, renewal, claim), Today marker, and an upcoming-renewal highlight with a halo and label.</li>
           <li><b>Policy hero as the big term bar</b> the Figma header is the policy's progress bar: grey track, Mint fill sized to the share of the term elapsed (the same value as the card's bar), 8 px corners like the card's bar, and days left on the right edge. The card's bar expands into it.</li>
-          <li><b>Calendar</b> one month at a time with the selected date's details below it; day numbers in Inter 18 px. Dates that need attention (payments due, renewals, expiring policies) are filled with Product/Interactive/Interactive Accent #9FD89F; today is Forest Green; a selected plain date gets a light grey fill. Hover or keyboard focus on a highlighted date shows its details; the arrow keys, Page Up and Page Down, and the month buttons move around.</li>
+          <li><b>Calendar</b> a square month card (always six weeks, with neighbouring months' days greyed, so every cell is the same size) and the selected date's details in their own strip below; day numbers in Inter 18 px. Dates that need attention (payments due, renewals, expiring policies) are filled with Product/Interactive/Interactive Accent #9FD89F; today is Forest Green; a selected plain date gets a light grey fill. Hover or keyboard focus on a highlighted date shows its details; the arrow keys, Page Up and Page Down, and the month buttons move around.</li>
           <li><b>Panel, definition list, payments rows, document row, popover menu and toast</b> as reusable patterns.</li>
           <li><b>Stat card glow</b> as a CSS radial gradient on Forest Green, replacing the bitmap fill.</li>
         </ol>
@@ -748,7 +747,7 @@ function renderTl(animate){
         <div class="tl-bs" id="tlBs" tabindex="0" role="region" aria-label="Policy timeline. Use the left and right arrow keys to move by month."><div class="tl-strip"><div class="tl-rows">${rows}</div>${snaps}<div class="today" id="today" style="left:${X(TODAY)}px"></div></div></div></div>
     </div>`:`<p class="empty t-bm" style="margin:20px">No policies match your filters. <button class="btn-s" type="button" data-act="clear">Clear filters</button></p>`}
    </div>
-   <section class="anim cal-sec" aria-labelledby="h-cal"><div class="cal" id="cal"></div></section>`;
+   <section class="anim cal-sec" aria-labelledby="h-cal"><div id="calWrap"></div></section>`;
   renderCal(0);
   const bs=$('#tlBs');if(!bs)return;
   bs.scrollLeft=prevX!=null?prevX:NOWI*MW+MW/2-bs.clientWidth/2;
@@ -762,7 +761,7 @@ function renderTl(animate){
     $$('.tag',tk).forEach(t=>t.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:300,delay:base+700,fill:'backwards'}));});
   $$('#vTl .lane-l').forEach((l,i)=>l.animate([{opacity:0,transform:'translateX(-8px)'},{opacity:1,transform:'none'}],{duration:320,delay:i*70,easing:'ease-out',fill:'backwards'}));
   const td=$('#today');td&&td.animate([{transform:'scaleY(0)'},{transform:'scaleY(1)'}],{duration:600,delay:200,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});
-  const cal=$('#cal');cal&&cal.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:400,delay:500,easing:'ease-out',fill:'backwards'});
+  const cal=$('#calWrap');cal&&cal.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:400,delay:500,easing:'ease-out',fill:'backwards'});
 }
 /* timeline scrolling: wheel, trackpad, drag, buttons, keys; snaps to months */
 function wireTl(bs){
@@ -822,29 +821,30 @@ function attention(){const m={};
   return m;}
 function calTipHTML(list){return list.slice(0,4).map(i=>`<span>${esc(i.label)} · ${esc(i.p.name)}${i.amt?' · '+eur(i.amt):''}</span>`).join('')+(list.length>4?`<span>+${list.length-4} more</span>`:'');}
 function renderCal(anim){
-  const box=$('#cal');if(!box)return;const att=attention();
+  const box=$('#calWrap');if(!box)return;const att=attention();
   if(!st.cal.sel)st.cal.sel=keyOf(TODAY);
-  const m0=st.cal.m0;
-  const month=m=>{const y=m.getFullYear(),mo=m.getMonth(),n=new Date(y,mo+1,0).getDate(),lead=(m.getDay()+6)%7;
-    let cells=WDS.map(([a,f])=>`<abbr class="cm-wd t-cap" title="${f}" role="columnheader">${a}</abbr>`).join('');
-    for(let i=0;i<lead;i++)cells+=`<span class="cd-gap" role="gridcell"></span>`;
-    for(let d=1;d<=n;d++){const dt=new Date(y,mo,d),k=keyOf(dt),list=att[k]||[],isT=k===keyOf(TODAY),past=dt<TODAY;
-      const cls=['cd',past&&!isT?'past':'',isT?'now':'',list.length?'att':'',k===st.cal.sel?'sel':''].filter(Boolean).join(' ');
-      const lab=`${WDS[(dt.getDay()+6)%7][1]} ${fmt(dt)}${isT?', today':''}${list.length?`, ${list.length} item${list.length>1?'s':''} need attention: `+list.map(i=>`${i.label}, ${i.p.name}${i.amt?', '+eur(i.amt):''}`).join('; '):''}`;
-      cells+=`<span role="gridcell"><button class="${cls}" type="button" data-k="${k}" tabindex="-1" aria-pressed="${k===st.cal.sel}" aria-label="${esc(lab)}"${list.length?` data-cal="1"`:''}>${d}${list.length>1?`<i class="cd-dots" aria-hidden="true">${'<b></b>'.repeat(Math.min(list.length,3))}</i>`:''}</button></span>`;}
-    return `<div class="cm"><h3 class="t-h3 cm-t">${MONF[mo]} ${y}</h3><div class="cm-g" role="grid" aria-label="${MONF[mo]} ${y}">${cells}</div></div>`;};
+  const m0=st.cal.m0,y=m0.getFullYear(),mo=m0.getMonth(),n=new Date(y,mo+1,0).getDate(),lead=(m0.getDay()+6)%7,prevN=new Date(y,mo,0).getDate();
+  let cells=WDS.map(([a,f])=>`<abbr class="cm-wd t-cap" title="${f}" role="columnheader">${a}</abbr>`).join('');
+  for(let i=lead;i>0;i--)cells+=`<span class="cd-out" role="gridcell" aria-hidden="true">${prevN-i+1}</span>`;
+  for(let d=1;d<=n;d++){const dt=new Date(y,mo,d),k=keyOf(dt),list=att[k]||[],isT=k===keyOf(TODAY),past=dt<TODAY;
+    const cls=['cd',past&&!isT?'past':'',isT?'now':'',list.length?'att':'',k===st.cal.sel?'sel':''].filter(Boolean).join(' ');
+    const lab=`${WDS[(dt.getDay()+6)%7][1]} ${fmt(dt)}${isT?', today':''}${list.length?`, ${list.length} item${list.length>1?'s':''} need attention: `+list.map(i=>`${i.label}, ${i.p.name}${i.amt?', '+eur(i.amt):''}`).join('; '):''}`;
+    cells+=`<span role="gridcell"><button class="${cls}" type="button" data-k="${k}" tabindex="-1" aria-pressed="${k===st.cal.sel}" aria-label="${esc(lab)}"${list.length?` data-cal="1"`:''}>${d}${list.length>1?`<i class="cd-dots" aria-hidden="true">${'<b></b>'.repeat(Math.min(list.length,3))}</i>`:''}</button></span>`;}
+  for(let d=1;lead+n+d-1<42;d++)cells+=`<span class="cd-out" role="gridcell" aria-hidden="true">${d}</span>`;
   const sd=D(st.cal.sel),sl=att[st.cal.sel]||[];
-  box.innerHTML=`<div class="cal-h"><h2 class="t-h2" id="h-cal">Calendar</h2>
-     <div class="legend t-bs"><span><i class="cd-key att"></i>Needs attention</span><span><i class="cd-key now"></i>Today</span></div>
-     <div class="cal-nav"><button class="lnk" type="button" id="calToday">Today</button><button class="nav-b" type="button" id="calPrev" aria-label="Previous month"${m0<=CAL_MIN?' disabled':''}>${ic('arrow-left-s-line')}</button><button class="nav-b" type="button" id="calNext" aria-label="Next month"${m0>=CAL_MAX?' disabled':''}>${ic('arrow-right-s-line')}</button></div></div>
-    <div class="cal-b"><div class="cal-months" id="calMonths">${month(m0)}</div>
-     <aside class="cal-side" aria-live="polite" aria-labelledby="calSel"><p class="t-cap cs-w">${WDS[(sd.getDay()+6)%7][1]}${st.cal.sel===keyOf(TODAY)?', today':''}</p><h3 class="t-h2 num" id="calSel">${fmt(sd)}</h3>
-      ${sl.length?`<ul class="cs-l">${sl.map(i=>`<li class="cs-i"><span class="oi">${ic(i.p.icon)}</span><span class="cs-tx"><b class="t-label">${esc(i.label)}</b><small class="t-bs">${esc(i.p.name)}</small></span>${i.amt?`<span class="t-label num">${eur(i.amt)}</span>`:''}</li>`).join('')}</ul>`:`<p class="t-bm cs-e">Nothing needs attention on this date.</p>`}</aside></div>`;
+  box.innerHTML=`<div class="cal-top"><h2 class="t-h2" id="h-cal">Calendar</h2>
+     <div class="legend t-bs"><span><i class="cd-key att"></i>Needs attention</span><span><i class="cd-key now"></i>Today</span></div></div>
+    <div class="cal" id="cal">
+     <div class="cal-mh"><h3 class="t-h3 cm-t">${MONF[mo]} ${y}</h3>
+      <div class="cal-nav"><button class="lnk" type="button" id="calToday">Today</button><button class="nav-b" type="button" id="calPrev" aria-label="Previous month"${m0<=CAL_MIN?' disabled':''}>${ic('arrow-left-s-line')}</button><button class="nav-b" type="button" id="calNext" aria-label="Next month"${m0>=CAL_MAX?' disabled':''}>${ic('arrow-right-s-line')}</button></div></div>
+     <div class="cm-g" role="grid" aria-label="${MONF[mo]} ${y}">${cells}</div></div>
+    <aside class="cal-side" aria-live="polite" aria-labelledby="calSel"><p class="t-cap cs-w">${WDS[(sd.getDay()+6)%7][1]}${st.cal.sel===keyOf(TODAY)?', today':''}</p><h3 class="t-h2 num" id="calSel">${fmt(sd)}</h3>
+      ${sl.length?`<ul class="cs-l">${sl.map(i=>`<li class="cs-i"><span class="oi">${ic(i.p.icon)}</span><span class="cs-tx"><b class="t-label">${esc(i.label)}</b><small class="t-bs">${esc(i.p.name)}</small></span>${i.amt?`<span class="t-label num">${eur(i.amt)}</span>`:''}</li>`).join('')}</ul>`:`<p class="t-bm cs-e">Nothing needs attention on this date.</p>`}</aside>`;
   const btns=$$('.cd',box);const fk=st.cal.focus&&$(`.cd[data-k="${st.cal.focus}"]`,box)?st.cal.focus:($(`.cd[data-k="${st.cal.sel}"]`,box)?st.cal.sel:btns[0].dataset.k);
   $(`.cd[data-k="${fk}"]`,box).tabIndex=0;
   $('#calPrev').addEventListener('click',()=>calMove(-1));$('#calNext').addEventListener('click',()=>calMove(1));
   $('#calToday').addEventListener('click',()=>{st.cal.m0=new Date(TODAY.getFullYear(),TODAY.getMonth(),1);st.cal.sel=keyOf(TODAY);st.cal.focus=st.cal.sel;renderCal(0);$(`#cal .cd[data-k="${st.cal.sel}"]`).focus();});
-  if(anim&&!reduce())$$('.cm',box).forEach((m,i)=>m.animate([{opacity:0,transform:`translateX(${anim*16}px)`},{opacity:1,transform:'none'}],{duration:280,delay:i*40,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}));
+  if(anim&&!reduce())$('.cm-g',box).animate([{opacity:0,transform:`translateX(${anim*16}px)`},{opacity:1,transform:'none'}],{duration:280,easing:'cubic-bezier(.22,1,.36,1)'});
 }
 function calMove(dir,focusKey){const n=new Date(st.cal.m0.getFullYear(),st.cal.m0.getMonth()+dir,1);if(n<CAL_MIN||n>CAL_MAX)return false;
   st.cal.m0=n;st.cal.focus=focusKey||null;hideTip();renderCal(dir);if(focusKey){const b=$(`#cal .cd[data-k="${focusKey}"]`);b&&b.focus();}return true;}
