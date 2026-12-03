@@ -6,6 +6,7 @@ Everything is in `index.html`: one self-contained page with no build step. Open 
 
 ## Views
 
+- `#start` (or no hash): start screen recreated from the registration frame. "Test Prototype 1" opens Home; "Test Prototype 2" is disabled for now
 - `#overview`: Home dashboard with stat cards, policy cards and a Cards/Timeline switch
 - `#policy-hm-0047193`: Policy details (any policy id works)
 - `#design-notes`: type scale, colour tokens with contrast, motion tokens, design-system additions and an interaction checklist
