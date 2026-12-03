@@ -553,7 +553,7 @@ kbd{font:500 12px/16px Inter,sans-serif;padding:2px 6px;border-radius:6px;backgr
         <h2 class="t-h2">Interaction checklist at 1440 px</h2>
         <p class="t-bs" style="color:var(--text-3);margin-bottom:12px">Jira: none yet. Sample data only, no customer data.</p>
         <div class="chk t-bs">
-          <div><b>1 · Progress bars</b>Reload Overview: each bar fills left to right, 80 ms apart, 800 ms ease-out. It doesn't replay after filtering, sorting or coming back.</div>
+          <div><b>1 · Progress bars</b>Every time Overview opens (on load, or coming back from Policy details or Design notes), each bar fills left to right, 80 ms apart, 800 ms ease-out. The bar that just shrank back from Policy details arrives already filled. Filtering and sorting don't replay it.</div>
           <div><b>2 · Magnification</b>Hover or tab to a card: it scales to 1.04 and lifts; its neighbours grow slightly. Transforms only, so nothing reflows.</div>
           <div><b>3 · Icon slide</b>Hover or focus a policy card: its icon slides up from the bottom of its slot once, over 950 ms with a gentle ease-out.</div>
           <div><b>4 · Search</b>Click the header search or press /. It widens across the header, focuses, and lists recent searches and suggestions. Esc or click outside closes it.</div>
@@ -686,12 +686,14 @@ function renderCards(){
 function navState(r){const b=$$(`[data-rail="${r.id}"]`);if(b.length<2)return;b[0].disabled=r.scrollLeft<4;b[1].disabled=r.scrollLeft+r.clientWidth>=r.scrollWidth-4;}
 
 /* interaction 1: bars fill once, staggered */
-function fillBars(){
-  if(st.barsDone)return;st.barsDone=true;const box=$('#vCards');
+function fillBars(skipId){
+  st.barsDone=true;const box=$('#vCards');
   if(reduce()){box.classList.add('bars-in');return;}
-  const bars=$$('.bar-fill',box);bars.forEach((b,i)=>b.style.transitionDelay=(i*80)+'ms');
+  const bars=$$('.bar-fill',box);clearTimeout(st.fillT);
+  box.classList.remove('bars-in');void box.offsetWidth;
+  bars.forEach((b,i)=>{const skip=skipId&&b.closest(`.pc[data-id="${skipId}"]`);b.style.transition=skip?'none':'';b.style.transitionDelay=skip?'':(i*80)+'ms';});
   requestAnimationFrame(()=>requestAnimationFrame(()=>box.classList.add('bars-in')));
-  setTimeout(()=>bars.forEach(b=>b.style.transitionDelay=''),bars.length*80+900);
+  st.fillT=setTimeout(()=>bars.forEach(b=>{b.style.transitionDelay='';b.style.transition='';}),bars.length*80+900);
 }
 
 /* ---------- interaction 2 + 3: dock magnification, icon redraw ---------- */
@@ -1009,7 +1011,7 @@ function parse(h){h=(h||'').replace('#','');if(h.startsWith('policy-')&&byId(h.s
 const hashOf=r=>r.name==='policy'?'#policy-'+r.id:r.name==='notes'?'#design-notes':'#overview';
 let busy=false;
 function setNav(n){$('#navOverview').toggleAttribute('aria-current',n!=='notes');$('#navNotes').toggleAttribute('aria-current',n==='notes');if(n!=='notes')$('#navOverview').setAttribute('aria-current','page');else $('#navNotes').setAttribute('aria-current','page');}
-function show(n){Object.entries(V).forEach(([k,el])=>el.hidden=k!==n);st.route=n;setNav(n);if(n==='overview'){requestAnimationFrame(moveInd);fillBars();}}
+function show(n){Object.entries(V).forEach(([k,el])=>el.hidden=k!==n);st.route=n;setNav(n);if(n==='overview'){requestAnimationFrame(moveInd);fillBars(st.returning);st.returning=null;}}
 async function fade(fn){const c=$('#content');if(!reduce())await c.animate([{opacity:1},{opacity:0}],{duration:140,fill:'forwards'}).finished;fn();scrollTo(0,0);
   if(!reduce())c.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'});c.getAnimations().forEach(a=>{if(a.playState==='finished')a.cancel();});}
 function rect(el){const r=el.getBoundingClientRect();return{l:r.left,t:r.top,w:r.width,h:r.height};}
@@ -1062,7 +1064,7 @@ async function toOverview(){
   if(st.view!=='cards'){await fade(()=>show('overview'));return;}
   const hSvg=$('.hi svg',hero),hTitle=$('#dTitle'),hcs=getComputedStyle(hTitle),hb=rect(hero),hir=rect(hSvg),htr=rect(hTitle);
   const fb=makeBar(p,hb,true),fi=flyIcon(hSvg,hir),ft=flyText(htr,hcs,hTitle.textContent);
-  show('overview');scrollTo(0,st.savedY);
+  st.returning=pid;show('overview');scrollTo(0,st.savedY);
   const card=$(`#vCards .pc[data-id="${pid}"]`);
   if(!card){[fb,fi,ft].forEach(e=>e.remove());return;}
   if(!visible(card))card.scrollIntoView({block:'center',inline:'nearest'});

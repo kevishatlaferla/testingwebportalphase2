@@ -12,7 +12,7 @@ Everything is in `index.html`: one self-contained page with no build step. Open 
 
 ## Interactions (tested at 1440 px)
 
-1. Progress bars fill once on load, left to right, 80 ms apart, over 800 ms with ease-out.
+1. Progress bars fill left to right every time Overview opens, 80 ms apart, over 800 ms with ease-out.
 2. Dock-style magnification on card hover and keyboard focus (1.04 for the card, 1.015 for its neighbours). It uses transforms only, so nothing else moves.
 3. The policy card icon slides up once on hover or focus.
 4. The header search expands across the header, with recent searches and suggestions. Press / to open it; Esc or a click outside closes it.
