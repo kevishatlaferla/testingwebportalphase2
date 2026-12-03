@@ -16,7 +16,7 @@ Everything is in `index.html`: one self-contained page with no build step. Open 
 2. Dock-style magnification on card hover and keyboard focus (1.04 for the card, 1.015 for its neighbours). It uses transforms only, so nothing else moves.
 3. The policy card icon slides up once on hover or focus.
 4. The header search expands across the header, with recent searches and suggestions. Press / to open it; Esc or a click outside closes it.
-5. A month-scrollable timeline: wheel, trackpad, drag, buttons or arrow keys. It snaps to months and opens centred on the current month.
+5. A month-scrollable timeline: wheel, trackpad, drag, buttons or arrow keys. It snaps to months and opens centred on the current month. Below it, a two-month calendar highlights dates that need attention in #9FD89F, with details on hover or keyboard focus.
 6. A shared-element transition from a policy card to Policy details: the card, icon, title and progress bar move into the page header. Back reverses it.
 
 Motion respects `prefers-reduced-motion`.
