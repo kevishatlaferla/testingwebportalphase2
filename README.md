@@ -53,3 +53,14 @@ Opened from **Test Prototype 2** on the start screen (`#p2`, policy pages at `#p
 - Policy icons are exported from the Figma icon collection. Health now uses heart-pulse-line, so every icon is a line icon.
 - The header search is removed from Prototype 1. The Overview filter stays, and Prototype 2 keeps its header search.
 - Policy details: the underlined link now reads "Update policy details", and Payments and Documents have collapse buttons.
+
+
+## Test Prototype 2: approved study changes (06 Dec 2026)
+
+1. Active policies are sorted by days left by default, with the next to expire first.
+4. Every card has the same fields, led by one distinguishing detail. The fields are payment frequency, excess, policy number, premium, the term bar and dates.
+5. Policy details has a per-policy "Remind me" switch with a timing choice. Auto-renewal is not added yet.
+8. Each row has a draggable scroll bar and an "x–y of n" count between its arrows.
+9. Plain labels: "Get a quote" and "family members / people covered".
+10. Quick actions are action tiles rather than photo banners. Dock magnification is kept.
+11. Status is colour-coded everywhere: green Active, yellow Expiring soon, red Expired. Bars are coloured by status.
