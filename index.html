@@ -1616,7 +1616,7 @@ addEventListener('hashchange',()=>{const h=parse(location.hash);if(h.name!==st.r
 /* ---------- delegated clicks ---------- */
 document.addEventListener('click',e=>{
   const t=e.target;
-  if(t.closest('[data-logout]')){e.preventDefault();go({name:'start'});return;}
+  const lo=t.closest('[data-logout]');if(lo){e.preventDefault();go({name:'start'});return;}
   const tb=t.closest('[data-toast]');if(tb){e.preventDefault();toast(tb.dataset.toast);return;}
   const pb=t.closest('[data-pop],#fRound');if(pb){e.preventDefault();if(popAnchor===pb)closePop();else openPop(pb);return;}
   const rb=t.closest('[data-rail]');if(rb){const r=$('#'+rb.dataset.rail);r.scrollBy({left:+rb.dataset.dir*312*(r.clientWidth>700?2:1),behavior:reduce()?'auto':'smooth'});return;}
