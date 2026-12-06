@@ -62,5 +62,5 @@ Opened from **Test Prototype 2** on the start screen (`#p2`, policy pages at `#p
 5. Policy details has a per-policy "Remind me" switch with a timing choice. Auto-renewal is not added yet.
 8. Each row has a draggable scroll bar and an "x–y of n" count between its arrows.
 9. Plain labels: "Get a quote" and "family members / people covered".
-10. Quick actions are action tiles rather than photo banners. Dock magnification is kept.
+10. (Reverted) Quick actions are back to the photo cards. Each button icon matches its call to action.
 11. Status is colour-coded everywhere: green Active, yellow Expiring soon, red Expired. Bars are coloured by status.
