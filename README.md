@@ -40,3 +40,16 @@ Opened from **Test Prototype 2** on the start screen (`#p2`, policy pages at `#p
 - Active policy cards with the mockup's hover (the background cross-fades, 300 ms ease-out), plus Open claim and Renew buttons.
 - Progress bars show start and end dates in "06 Nov 2026" format.
 - Clicking a policy opens Policy details, laid out like the reference screenshots and styled in the mockup's design system: cover at a glance, quick links, details, payments, documents, important dates, shortcuts, FAQ and help.
+
+
+## Test Prototype 1 updates (06 Dec 2026)
+
+- Settings: the sidebar settings icon opens a Settings dialog. It has one section, General:
+  - Alerts toggle, on by default.
+  - Email and SMS checkboxes, both checked by default.
+  - Alert 1 (default 1 month before expiry) and Alert 2 (default 2 days before), each with a stepper and a unit picker.
+
+  Turning Alerts off disables everything below it.
+- Policy icons are exported from the Figma icon collection. Health now uses heart-pulse-line, so every icon is a line icon.
+- The header search is removed from Prototype 1. The Overview filter stays, and Prototype 2 keeps its header search.
+- Policy details: the underlined link now reads "Update policy details", and Payments and Documents have collapse buttons.
