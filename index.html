@@ -189,6 +189,10 @@ kbd{font:500 12px/16px Inter,sans-serif;padding:2px 6px;border-radius:6px;backgr
 .bars-in .bar-fill{transform:scaleX(1);transition:transform var(--dur-fill) var(--ease-out)}
 .bar-dates{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 6px;color:#012420}
 .pc-actions{position:relative;z-index:2;display:flex;gap:8px}
+/* expired cards: close button next to the Expired chip */
+.pc-tr{position:relative;z-index:2;display:flex;align-items:center;gap:6px}
+.pc-x{width:28px;height:28px;padding:0;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--text-3);display:grid;place-items:center;font-size:16px;transition:background var(--dur-fast) ease,color var(--dur-fast) ease,border-color var(--dur-fast) ease}
+.pc-x:hover{background:var(--surface-2);color:var(--ink);border-color:rgba(14,15,12,.2)}
 .btn{flex:1 0 auto;min-width:max-content;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:6px;border:1px solid var(--neutral);font-size:14px;line-height:22px;transition:background var(--dur-fast),border-color var(--dur-fast),transform var(--dur-fast)}
 .btn .ic{font-size:16px}
 .btn.mint{background:var(--mint);color:#202b20}
@@ -1159,27 +1163,40 @@ function card(p){
    :`<button class="btn mint" type="button" data-toast="The claims flow isn't part of this prototype">${ic('file-add-line')}Open claim</button>`+(p.status==='expiring'?`<button class="btn line" type="button" data-toast="Renewal isn't part of this prototype">Renew</button>`:'');
   const valtext=p.status==='expired'?`Ended ${fmt(p.e)}`:`${p.pct}% of term elapsed, ${p.left} days left`;
   return `<article class="pc ${p.status} dock-item" data-id="${p.id}">
-   <div class="pc-top"><span class="pc-icon">${pic(p,'slide')}</span>${chip(p.status)}</div>
+   <div class="pc-top"><span class="pc-icon">${pic(p,'slide')}</span>${p.status==='expired'?`<span class="pc-tr">${chip(p.status)}<button class="pc-x" type="button" data-dismiss="${p.id}" aria-label="Hide ${esc(p.name)} from your expired policies">${ic('close-line')}</button></span>`:chip(p.status)}</div>
    <div><p class="pc-type t-bm">${esc(p.typeLabel)}</p><h3 class="pc-title t-h3"><a class="pc-link" href="#policy-${p.id}">${esc(p.name)}</a></h3></div>
    <dl class="pc-meta"><dt>${esc(p.mL)}</dt><dd>${esc(p.mV)}</dd></dl>
    <div class="bar ${p.status}" role="progressbar" aria-label="Policy term" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p.pct}" aria-valuetext="${valtext}"><span class="bar-fill" style="--p:${p.pct}%"></span><span class="bar-dates t-cap num"><span>${fmt(p.s)}</span><span>${fmt(p.e)}</span></span></div>
    <div class="pc-actions">${act}</div></article>`;
 }
+/* expired policies the user has closed (kept in this browser) */
+const HID_KEY='myinsure.p1.hiddenExpired';
+st.hid=new Set((()=>{try{return JSON.parse(localStorage.getItem(HID_KEY)||'[]')}catch(_){return []}})());
+const saveHid=()=>{try{localStorage.setItem(HID_KEY,JSON.stringify([...st.hid]))}catch(_){}};
 const SECS=[['active','All your active policies',true],['expiring','Policies that expire soon',false],['expired','All your expired policies',true]];
 function renderCards(){
   const keep={};$$('#vCards .rail').forEach(r=>keep[r.id]=r.scrollLeft);
   $('#vCards').innerHTML=SECS.map(([k,t,f])=>{
-    const list=sorted(P.filter(p=>p.status===k&&match(p)),st.sort[k]);
+    const list=sorted(P.filter(p=>p.status===k&&match(p)&&!(k==='expired'&&st.hid.has(p.id))),st.sort[k]);
+    const nh=k==='expired'?P.filter(p=>p.status==='expired'&&st.hid.has(p.id)).length:0;
     return `<section class="sec anim" aria-labelledby="h-${k}">
      <div class="sec-h"><h2 class="t-h2" id="h-${k}">${t} <span class="cnt num">(${list.length})</span></h2>
-      <div class="btns">${f?`<button class="btn-s${st.types.size?' on':''}" type="button" data-pop="filter" aria-haspopup="menu">${ic('filter-fill')}Filter</button>`:''}<button class="btn-s" type="button" data-pop="sort" data-sec="${k}" aria-haspopup="menu">${ic('arrow-up-down-line')}Sort</button></div></div>
+      <div class="btns">${nh?`<button class="btn-s" type="button" data-act="unhide">${ic('history-line')}Show hidden <span class="num">(${nh})</span></button>`:''}${f?`<button class="btn-s${st.types.size?' on':''}" type="button" data-pop="filter" aria-haspopup="menu">${ic('filter-fill')}Filter</button>`:''}<button class="btn-s" type="button" data-pop="sort" data-sec="${k}" aria-haspopup="menu">${ic('arrow-up-down-line')}Sort</button></div></div>
      ${list.length?`<div class="rail dock" id="rail-${k}" tabindex="-1">${list.map(card).join('')}</div>
      <div class="rail-nav"><button class="nav-b" type="button" data-rail="rail-${k}" data-dir="-1" aria-label="Scroll ${t.toLowerCase()} left">${ic('arrow-left-s-line')}</button><button class="nav-b" type="button" data-rail="rail-${k}" data-dir="1" aria-label="Scroll ${t.toLowerCase()} right">${ic('arrow-right-s-line')}</button></div>`
+     :nh&&!st.q&&!st.types.size?`<p class="empty t-bm">You’ve closed all your expired policies. <button class="btn-s" type="button" data-act="unhide">Show them again</button></p>`
      :`<p class="empty t-bm">No policies match your filters. <button class="btn-s" type="button" data-act="clear">Clear filters</button></p>`}
     </section>`;}).join('');
   $$('#vCards .rail').forEach(r=>{if(keep[r.id])r.scrollLeft=keep[r.id];r.addEventListener('scroll',()=>navState(r),{passive:true});navState(r);});
   if(st.barsDone||reduce())$('#vCards').classList.add('bars-in');
 }
+async function dismissExpired(id){const c=$(`#vCards .pc[data-id="${id}"]`),p=byId(id);if(!c||!p)return;
+  const sib=c.nextElementSibling||c.previousElementSibling,next=sib&&sib.dataset.id;
+  if(!reduce()){const w=c.offsetWidth;c.style.pointerEvents='none';
+    await c.animate([{opacity:1,transform:'none'},{opacity:0,transform:'scale(.94)'}],{duration:200,easing:'ease-in',fill:'forwards'}).finished;
+    await c.animate([{flexBasis:w+'px',width:w+'px',marginRight:'0px',paddingLeft:'24px',paddingRight:'24px'},{flexBasis:'0px',width:'0px',marginRight:'-14px',paddingLeft:'0px',paddingRight:'0px'}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'}).finished;}
+  st.hid.add(id);saveHid();rerender();toast(`${p.name} is hidden. Choose Show hidden to bring it back.`);
+  const f=next&&$(`#vCards .pc[data-id="${next}"] .pc-link`);(f||$('#vCards [data-act="unhide"]'))?.focus({preventScroll:true});}
 function navState(r){const b=$$(`[data-rail="${r.id}"]`);if(b.length<2)return;b[0].disabled=r.scrollLeft<4;b[1].disabled=r.scrollLeft+r.clientWidth>=r.scrollWidth-4;}
 
 /* interaction 1: bars fill once, staggered */
@@ -1621,7 +1638,8 @@ document.addEventListener('click',e=>{
   const pb=t.closest('[data-pop],#fRound');if(pb){e.preventDefault();if(popAnchor===pb)closePop();else openPop(pb);return;}
   const rb=t.closest('[data-rail]');if(rb){const r=$('#'+rb.dataset.rail);r.scrollBy({left:+rb.dataset.dir*312*(r.clientWidth>700?2:1),behavior:reduce()?'auto':'smooth'});return;}
   const cp=t.closest('[data-copy]');if(cp){const v='#'+cp.dataset.copy;try{navigator.clipboard.writeText(v).then(()=>toast('Policy number copied'),()=>toast('Copy blocked here, the number is '+v));}catch(_){toast('Copy blocked here, the number is '+v);}return;}
-  const a=t.closest('[data-act]');if(a){e.preventDefault();if(a.dataset.act==='clear')clearFilters();if(a.dataset.act==='renew'){st.types.clear();st.q='';$('#q').value='';rerender();$('#rail-expiring')?.closest('.sec').scrollIntoView({behavior:reduce()?'auto':'smooth',block:'start'});}return;}
+  const dm=t.closest('[data-dismiss]');if(dm){e.preventDefault();dismissExpired(dm.dataset.dismiss);return;}
+  const a=t.closest('[data-act]');if(a){e.preventDefault();if(a.dataset.act==='unhide'){const n=st.hid.size;st.hid.clear();saveHid();rerender();toast(n===1?'1 expired policy is showing again':`${n} expired policies are showing again`);$('#h-expired')?.focus?.();return;}if(a.dataset.act==='clear')clearFilters();if(a.dataset.act==='renew'){st.types.clear();st.q='';$('#q').value='';rerender();$('#rail-expiring')?.closest('.sec').scrollIntoView({behavior:reduce()?'auto':'smooth',block:'start'});}return;}
   if(t.closest('button,input'))return;
   const pc=t.closest('#vCards .pc');if(pc){e.preventDefault();go({name:'policy',id:pc.dataset.id});return;}
   const ln=t.closest('a[href^="#"]');if(ln){e.preventDefault();go(parse(ln.getAttribute('href')));}

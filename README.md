@@ -68,3 +68,7 @@ Opened from **Test Prototype 2** on the start screen (`#p2`, policy pages at `#p
 ## Log out
 
 The Log out button in both prototypes returns to the start screen.
+
+## Prototype 1: closing expired policies
+
+Each expired card has a close button next to its Expired label. A closed card stays hidden in this browser. Use "Show hidden" in the section header to bring closed cards back.
