@@ -618,10 +618,12 @@ kbd{font:500 12px/16px Inter,sans-serif;padding:2px 6px;border-radius:6px;backgr
 .p2c-title a::after{content:"";position:absolute;inset:0;z-index:0}
 .p2c-title a:focus-visible{box-shadow:none}
 .p2c:has(.p2c-title a:focus-visible){box-shadow:0 0 0 2px #fff,0 0 0 4px var(--cyan)}
-.p2c-bot{margin-top:auto;display:flex;flex-direction:column}
-.p2c-tags{display:flex;gap:8px;padding-top:10px;height:36px}
-.p2c-tags span{padding:2px 6px;border-radius:4px;background:var(--glass);font-size:10.5px;line-height:16px;white-space:nowrap}
-.p2c-dl{display:grid;grid-template-columns:136px minmax(0,1fr);margin-top:4px}
+.p2c-bot{margin-top:auto;height:168px;display:flex;flex-direction:column;justify-content:flex-end}
+.p2c-tags{display:flex;align-items:flex-start;gap:8px;padding-top:18px;height:44px;flex:none}
+.p2tag{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 9px 0 7px;border-radius:999px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);color:var(--on1);font-size:11px;line-height:16px;font-weight:500;letter-spacing:.1px;white-space:nowrap}
+.p2tag .ic{font-size:12px;color:var(--on2)}
+.p2c-dl{display:grid;grid-template-columns:136px minmax(0,1fr);height:40px;margin:0;flex:none}
+.p2c-dl>div{min-width:0;padding-right:8px}
 .p2c-dl dt{font-size:10.5px;line-height:16px;color:var(--on2)}
 .p2c-dl dd{font-size:12px;line-height:20px;font-weight:500;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .p2-track{height:4px;border-radius:999px;background:rgba(114,133,126,.45);overflow:hidden;margin-top:10px}
@@ -629,7 +631,10 @@ kbd{font:500 12px/16px Inter,sans-serif;padding:2px 6px;border-radius:6px;backgr
 .p2-in .p2-fill{width:var(--p)}
 .p2-dates{display:flex;justify-content:space-between;gap:8px;margin-top:4px;font-size:10.5px;line-height:16.5px;color:var(--on2)}
 .p2-dates b{font-weight:500;color:var(--on1)}
-.p2c-act{display:flex;gap:8px;padding-top:8px;position:relative;z-index:1}
+.p2c-val{height:39px;flex:none;margin-top:4px}
+.p2c .p2-track{margin-top:6px}
+.p2c .p2-dates{margin-top:4px}
+.p2c-act{display:flex;gap:8px;padding-top:8px;height:38px;flex:none;position:relative;z-index:1}
 .p2c-act .glass:first-child{flex:1}
 .p2c-act .glass:last-child{width:112px}
 
@@ -1677,6 +1682,7 @@ const p2st={sort:'end',id:null,savedY:0,rails:{},rem:{}};
 const P2X={'hm-0047193':'18, Triq il-Kbira, Sliema','mt-0031882':'Toyota Yaris Hybrid, MS9886','hl-0019455':'You and 4 family members','tr-0008127':'Europe, up to 31 days a trip',
  'pt-0002291':'Beagle, 4 years old','hm-0039920':'Triq ix-Xatt, Marsaskala','mt-0027764':'Kia Picanto, GBX 207','tr-0007450':'Lisbon, 10 Jul to 24 Jul 2026','hm-0029911':'Triq il-Wied, Xlendi, Gozo'};
 const p2lead=p=>P2X[p.id]||p.sub;
+const P2F={'hm-0047193':['Property','18, Triq il-Kbira'],'mt-0031882':['Vehicle','Yaris, MS9886'],'hl-0019455':['People covered','5 family members'],'tr-0008127':['Region','Europe'],'pt-0002291':['Pet','Beagle, 4 years']};
 /* study change 9: plain labels ("dependents" becomes "people covered") */
 const p2sub=p=>p.sub.replace('4 dependents','4 family members');
 const p2act=a=>a.replace('Update dependents','Update people covered');
@@ -1708,10 +1714,10 @@ function p2qa(){
 function p2card(p){
   return `<article class="p2c" data-p2id="${p.id}"><span class="bg" style="--bg:url(data:image/webp;base64,UklGRuwDAABXRUJQVlA4IOADAADQIgCdASoqATMBPhkMhUIhBAUABABhLS3fj5MoXEXf0hclW3NeY1wAf//16/AP//2Pu+4BWbsOPXXi5OQ99snH8orel2vFycKp1cE8ogWS7LSjQ1TpUFcjgwD3r7wUdmP6t/xFmZrlQHlCP599OcIpvvlECofkGA3SYCJfoonSuaoucmpkS5SFGntNFZwwTGBu8y3AlLtnBNfviQ06pv94FQBAXkI4MA/EkZH5JA/2lyEjP4EXJzDsMvjsUn9cazq7w5VrxclQ8RJI+OFz4jcIFKgWS5cQI9Rb/bdtcFQpdrxcsn8kajEpKWlQLRNognE6WlQLJdr/HJNdpUCyXa8XJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5DeAAD+/9kfn+tefuRgB//z8z/+B//dPcYa/lk8KuMomP4BT8ZO8CeLoBEZ/RuEu77Ded+SIQf2ebU2anPHlwwlfa6TDwPQGxJQbEQc7BqSsw7vtgOYqdQl3Nvo/4fDfVU9BP6CxRv0nI0DZxMe6Q1KUr23oUAgNP80hWZ50Sh1n8vKAbJ6WKz8As6vJAX41AyAKkxpzF1YUbMtg8QWAx05RjyyP+4ASPi4ke9JMe86u8PM/w9qUYk+jcTmr1X80QDukVjcYFaZKaOVUE+UHKLn8ydWU0Nc5+kE14MDV8GvZE1MBE+pP5w30+fFhhGfSS1R3sCfLmNn+4UnrtTXW6k5iEmMk9ogAxBLtG5qJPecWosf1Ww/cNptXJOTfK3308AZJmjbT5F3v0hOtZdLMyAN5Iz41BETMpiWwWnYPxgQxucRkxzX3uXMlZPMXOqfCzACuj4fGDTCMyRD9Bf1AaljX5nE1mTOqnmRsbmr2Cct7B//Ck4ce5/PBmmP3dnI7GSwccMXZNt+/3bIyO9/YACExzoWxz5b/kPhG7TgWpBxMBqGdhgleN2ehuGKPfkmiaPnWzhKaX/FKDPEEUknJrGc4R7brZRdpbj4qmg1IDshtwmdEXDQgmVDsfMVJemEqjf/TphJiTVnVTAMZxrUC+oP3Fctai/WZq2aE4Mp7VHoYkeUKVQcNGKiv+bj4JrVA+qBPBZ92yAhcCLLwatxxJ8zEleIUqUOEBDeTUUK0WsUzBpwKUTMUeNXE0eBUApnwU1Gac2V7VGsiP9JWoCc5S7tzfU/yAXm4SLSKtGrs4EASEvU669IVYEDviXi0FORoLKqUlN1ZfWsqQWu0dYxeZvfnopdlpgTH85D4n2BUWpdgDUQ54hIZB/JNiftRRz3d49zzYaSheLSR4JDKiQPz1G1FEBF2Vkiwp8gBZiqKP+2QZMgAA==)" aria-hidden="true"></span><span class="bg2" style="--bg:url(data:image/webp;base64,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)" aria-hidden="true"></span>
    <div class="p2c-top"><span class="p2c-ic">${ic(p2icon(p))}</span>${p2chip(p.status)}</div>
-   <p class="p2c-type">${esc(p.typeLabel)}</p><h3 class="p2c-title"><a href="#p2-policy-${p.id}">${esc(p.name)}</a></h3><p class="p2c-lead" title="${esc(p2lead(p))}">${esc(p2lead(p))}</p>
-   <div class="p2c-bot"><div class="p2c-tags">${p2tags(p).map(t=>`<span>${esc(t)}</span>`).join('')}</div>
-    <dl class="p2c-dl"><div><dt>Policy number</dt><dd class="num">${p.no}</dd></div><div><dt>Premium</dt><dd class="num">${eur(p.premium)} a year</dd></div></dl>
-    ${p2bar(p)}${p2dates(p)}
+   <p class="p2c-type">${esc(p.typeLabel)}</p><h3 class="p2c-title"><a href="#p2-policy-${p.id}">${esc(p.name)}</a></h3>
+   <div class="p2c-bot"><div class="p2c-tags">${p2tags(p).map((t,i)=>`<span class="p2tag">${ic(i?'shield-line':'calendar-line')}${esc(t)}</span>`).join('')}</div>
+    <dl class="p2c-dl"><div><dt>${esc((P2F[p.id]||['Insured'])[0])}</dt><dd title="${esc(p2lead(p))}">${esc((P2F[p.id]||[0,p2lead(p)])[1])}</dd></div><div><dt>Policy number</dt><dd class="num">${p.no}</dd></div></dl>
+    <div class="p2c-val">${p2bar(p)}${p2dates(p)}</div>
     <div class="p2c-act"><button class="glass" type="button" data-toast="The claims flow isn't part of this prototype">${ic('t-file-plus')}Open claim</button><button class="glass" type="button" data-toast="Renewal isn't part of this prototype">${ic('t-refresh')}Renew</button></div></div></article>`;
 }
 function p2white(p){
