@@ -28,3 +28,15 @@ Motion respects `prefers-reduced-motion`.
 - Dates are shown as "06 Nov 2026" and amounts as €1,234.56.
 - Jira: none yet.
 - Laferla Insurance Agency Limited is regulated by the MFSA as an insurance agent. The exact disclaimer wording should be checked against org canon before any external use.
+
+
+## Test Prototype 2
+
+Opened from **Test Prototype 2** on the start screen (`#p2`, policy pages at `#p2-policy-<id>`). Built from the Figma frame "Mockup for Test Prototype 2" (207:4881).
+
+- Collapsed sidebar, styled as in Prototype 1.
+- Header with only search (the same search as Prototype 1) and notifications, which hold one renewal reminder.
+- Quick actions with dock-style magnification.
+- Active policy cards with the mockup's hover (the background cross-fades, 300 ms ease-out), plus Open claim and Renew buttons.
+- Progress bars show start and end dates in "06 Nov 2026" format.
+- Clicking a policy opens Policy details, laid out like the reference screenshots and styled in the mockup's design system: cover at a glance, quick links, details, payments, documents, important dates, shortcuts, FAQ and help.
