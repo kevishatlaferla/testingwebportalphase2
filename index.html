@@ -849,7 +849,7 @@ kbd{font:500 12px/16px Inter,sans-serif;padding:2px 6px;border-radius:6px;backgr
     <div class="side-group">
       <button class="avatar" type="button" data-toast="Signed in as Maria Vella (sample account)" aria-label="Account, Maria Vella">MV</button>
       <button class="s-btn" id="navSettings" type="button" aria-haspopup="dialog" aria-controls="setDlg" aria-label="Settings"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.875 6.27a2.225 2.225 0 0 1 1.125 1.948v7.284c0 .809 -.443 1.555 -1.158 1.948l-6.75 4.27a2.269 2.269 0 0 1 -2.184 0l-6.75 -4.27a2.225 2.225 0 0 1 -1.158 -1.948v-7.285c0 -.809 .443 -1.554 1.158 -1.947l6.75 -3.98a2.33 2.33 0 0 1 2.25 0l6.75 3.98h-.033" /> <path d="M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /></svg><span class="s-tip t-bs" aria-hidden="true">Settings</span></button>
-      <button class="s-btn out" type="button" data-toast="Log out isn't part of this prototype" aria-label="Log out"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2" /> <path d="M9 12h12l-3 -3" /> <path d="M18 15l3 -3" /></svg><span class="s-tip t-bs" aria-hidden="true">Log out</span></button>
+      <button class="s-btn out" type="button" data-logout aria-label="Log out"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2" /> <path d="M9 12h12l-3 -3" /> <path d="M18 15l3 -3" /></svg><span class="s-tip t-bs" aria-hidden="true">Log out</span></button>
     </div>
   </nav>
 
@@ -1025,7 +1025,7 @@ kbd{font:500 12px/16px Inter,sans-serif;padding:2px 6px;border-radius:6px;backgr
     <div class="side-group">
       <button class="avatar" type="button" data-toast="Signed in as Maria Vella (sample account)" aria-label="Account, Maria Vella">MV</button>
       <button class="s-btn" type="button" data-toast="Settings aren't part of this prototype" aria-label="Settings"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.875 6.27a2.225 2.225 0 0 1 1.125 1.948v7.284c0 .809 -.443 1.555 -1.158 1.948l-6.75 4.27a2.269 2.269 0 0 1 -2.184 0l-6.75 -4.27a2.225 2.225 0 0 1 -1.158 -1.948v-7.285c0 -.809 .443 -1.554 1.158 -1.947l6.75 -3.98a2.33 2.33 0 0 1 2.25 0l6.75 3.98h-.033" /> <path d="M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /></svg><span class="s-tip t-bs" aria-hidden="true">Settings</span></button>
-      <button class="s-btn out" type="button" data-toast="Log out isn't part of this prototype" aria-label="Log out"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2" /> <path d="M9 12h12l-3 -3" /> <path d="M18 15l3 -3" /></svg><span class="s-tip t-bs" aria-hidden="true">Log out</span></button>
+      <button class="s-btn out" type="button" data-logout aria-label="Log out"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2" /> <path d="M9 12h12l-3 -3" /> <path d="M18 15l3 -3" /></svg><span class="s-tip t-bs" aria-hidden="true">Log out</span></button>
     </div>
   </nav>
 
@@ -1616,6 +1616,7 @@ addEventListener('hashchange',()=>{const h=parse(location.hash);if(h.name!==st.r
 /* ---------- delegated clicks ---------- */
 document.addEventListener('click',e=>{
   const t=e.target;
+  if(t.closest('[data-logout]')){e.preventDefault();go({name:'start'});return;}
   const tb=t.closest('[data-toast]');if(tb){e.preventDefault();toast(tb.dataset.toast);return;}
   const pb=t.closest('[data-pop],#fRound');if(pb){e.preventDefault();if(popAnchor===pb)closePop();else openPop(pb);return;}
   const rb=t.closest('[data-rail]');if(rb){const r=$('#'+rb.dataset.rail);r.scrollBy({left:+rb.dataset.dir*312*(r.clientWidth>700?2:1),behavior:reduce()?'auto':'smooth'});return;}

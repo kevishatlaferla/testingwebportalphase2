@@ -64,3 +64,7 @@ Opened from **Test Prototype 2** on the start screen (`#p2`, policy pages at `#p
 9. Plain labels: "Get a quote" and "family members / people covered".
 10. (Reverted) Quick actions are back to the photo cards. Each button icon matches its call to action.
 11. Status is colour-coded everywhere: green Active, yellow Expiring soon, red Expired. Bars are coloured by status.
+
+## Log out
+
+The Log out button in both prototypes returns to the start screen.
