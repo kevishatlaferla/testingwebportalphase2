@@ -79,3 +79,10 @@ Each expired card has a close button next to its Expired label. A closed card st
   - The property, vehicle, cover, trip or pet details section can be collapsed.
   - Every policy has a new "People covered" section listing the policyholder and fictional family members, each with an avatar and relationship. GBX 207 now lists 1 named driver.
 - Prototype 2, overview: policy cards no longer show the policy number or the excess tag.
+
+## Prototype 1 updates (09 Dec 2026, afternoon)
+
+- The header no longer has the notification icon or the avatar.
+- The sidebar Overview, Settings and Log out icons now come from the Figma icon collection (dashboard-line, settings-3-line, logout-box-r-line) and are 20 px.
+- Design notes are no longer inside Prototype 1. They open from the "Prototype 1 design notes" link at the bottom of the start screen (#design-notes) and have a Back to start link.
+- Payments shows the premium and payment method, then a payment schedule timeline: paid instalments are ticked, the next payment is ringed and upcoming ones are grey, plus claim payouts. Long schedules show 4 payments, with a "Show all" button.
