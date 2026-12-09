@@ -72,3 +72,10 @@ The Log out button in both prototypes returns to the start screen.
 ## Prototype 1: closing expired policies
 
 Each expired card has a close button next to its Expired label. A closed card stays hidden in this browser. Use "Show hidden" in the section header to bring closed cards back.
+
+## Updates (09 Dec 2026)
+
+- Prototype 1, policy details:
+  - The property, vehicle, cover, trip or pet details section can be collapsed.
+  - Every policy has a new "People covered" section listing the policyholder and fictional family members, each with an avatar and relationship. GBX 207 now lists 1 named driver.
+- Prototype 2, overview: policy cards no longer show the policy number or the excess tag.

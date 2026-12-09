@@ -356,6 +356,19 @@ kbd{font:500 12px/16px Inter,sans-serif;padding:2px 6px;border-radius:6px;backgr
 .rw span:first-child{color:var(--text-2)}
 .rw .st{color:var(--text-3)}
 .doclist{list-style:none;margin:0;padding:8px 20px 12px;background:var(--surface-2)}
+/* people covered */
+.people{list-style:none;margin:0;padding:8px 20px 12px;background:var(--surface-2);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+.people li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #e0e0e0;min-width:0}
+.people li:nth-last-child(-n+2):nth-child(odd),.people li:last-child{border-bottom:0}
+.pav{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:14px;line-height:1;font-weight:600;letter-spacing:.4px}
+.pav.t0{background:var(--forest);color:var(--mint)}
+.pav.t1{background:var(--mint-50);color:var(--teal);box-shadow:inset 0 0 0 1px rgba(2,89,80,.12)}
+.pav.t2{background:#fff3c4;color:#6b4a00}
+.pav.t3{background:#fff;color:var(--forest);box-shadow:inset 0 0 0 1px #d6d8d5}
+.pnm{display:flex;flex-direction:column;min-width:0}
+.pnm .t-bm{font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pnm small{font-size:13px;line-height:18px;color:var(--text-3)}
+@media (max-width:720px){.people{grid-template-columns:minmax(0,1fr)}.people li:nth-last-child(-n+2):nth-child(odd){border-bottom:1px solid #e0e0e0}.people li:last-child{border-bottom:0}}
 .doc{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #e0e0e0}
 .doc:last-child{border-bottom:0}
 .doc .oi{width:36px;height:36px;border-radius:10px;background:#fff;color:var(--teal);display:grid;place-items:center;font-size:18px;flex:none}
@@ -1111,7 +1124,7 @@ const P=[
   claims:[{d:'2026-05-03',t:'Water damage claim settled',amt:1240,st:'Settled'}]},
  {id:'mt-0027764',no:'MT-0027764',type:'Motor',typeLabel:'Motor insurance',icon:'car-line',name:'Third Party, Fire & Theft',mL:'Plate number',mV:'GBX 207',sub:'Kia Picanto, GBX 207',cover:'Third Party, Fire & Theft',start:'2025-12-20',end:'2026-12-19',freq:12,inst:214.60,
   extra:[['Vehicle value','€6,200.00'],['Excess','€150.00']],
-  sec:{t:'Vehicle details',a:'Update vehicle details',f:[['Make and model','Kia Picanto'],['Registration','GBX 207'],['Year','2017'],['Main driver','Maria Vella'],['Named drivers','0'],['Parking','On street']]},claims:[]},
+  sec:{t:'Vehicle details',a:'Update vehicle details',f:[['Make and model','Kia Picanto'],['Registration','GBX 207'],['Year','2017'],['Main driver','Maria Vella'],['Named drivers','1'],['Parking','On street']]},claims:[]},
  {id:'tr-0007450',no:'TR-0007450',type:'Travel',typeLabel:'Travel insurance',icon:'plane-line',name:'Single Trip, Lisbon',mL:'Dates',mV:'10 Jul 2026 to 24 Jul 2026',sub:'Lisbon, 2 travellers',cover:'Single Trip',start:'2026-07-10',end:'2026-07-24',freq:12,inst:32.50,
   extra:[['Medical expenses','€2,000,000.00'],['Excess','€75.00']],
   sec:{t:'Trip details',a:'Update travellers',f:[['Destination','Lisbon, Portugal'],['Travellers','2'],['Trip length','15 days'],['Winter sports','Not included'],['Cancellation','€2,000.00'],['Baggage','€1,000.00']]},claims:[]},
@@ -1125,6 +1138,17 @@ P.forEach(p=>{p.s=D(p.start);p.e=D(p.end);const left=days(TODAY,p.e);p.left=left
   p.pays=[];for(let d=new Date(p.s);d<p.e;d=addM(d,p.freq))p.pays.push(new Date(d));
   p.premium=p.inst*p.pays.length;});
 const byId=id=>P.find(p=>p.id===id);
+/* Prototype 1: people covered by each policy (fictional names). The policyholder, Maria Vella, comes first. */
+const PEOPLE={'hm-0047193':[['Ġużeppi Camilleri','Spouse'],['Luke Camilleri','Son'],['Leah Camilleri','Daughter']],
+ 'mt-0031882':[['Kurt Zammit','Partner, named driver']],
+ 'hl-0019455':[['Mark Farrugia','Spouse'],['Ġabriel Farrugia','Son'],['Rebekka Farrugia','Daughter'],['Tereża Grech','Mother']],
+ 'tr-0008127':[['Pawlu Galea','Partner']],
+ 'pt-0002291':[['Daniel Attard','Son']],
+ 'hm-0039920':[['Karmenu Spiteri','Father'],['Doris Spiteri','Mother']],
+ 'mt-0027764':[['Matthew Azzopardi','Son, named driver']],
+ 'tr-0007450':[['Andrea Mifsud','Sister']],
+ 'hm-0029911':[['Julian Caruana','Brother']]};
+const initials=n=>n.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
 /* Prototype 1 policy icons: exported from the Figma icon collection (207:6400). Health uses heart-pulse-line so the set is all line icons. */
 const FIGI={'home-4-line':'fg-home-4-line','car-line':'fg-car-line','heart-pulse-fill':'fg-heart-pulse-line','plane-line':'fg-plane-line','building-2-line':'fg-building-2-line','bear-smile-line':'fg-bear-smile-line'};
 const pic=(p,c='')=>ic(FIGI[p.icon]||p.icon,c);
@@ -1500,8 +1524,10 @@ function renderDetails(id){const p=byId(id);if(!p)return false;
      <section class="panel rv" aria-labelledby="pd"><div class="panel-h"><h2 class="t-h2" id="pd">Policy details</h2>
        <div class="ph-tools"><button class="lnk" type="button" data-toast="Editing isn't part of this prototype">Update policy details</button><button class="icon-b tgl" type="button" id="tgl" aria-expanded="true" aria-controls="pdw" aria-label="Hide policy details" data-name="policy details">${ic('arrow-up-s-line')}</button></div></div>
        <div class="dlw" id="pdw"><dl class="dl">${dl(base)}</dl></div></section>
-     <section class="panel rv" aria-labelledby="sd"><div class="panel-h"><h2 class="t-h2" id="sd">${esc(p.sec.t)}</h2><button class="lnk" type="button" data-toast="Editing isn't part of this prototype">${esc(p.sec.a)}</button></div>
-       <dl class="dl">${dl(sec)}</dl></section>
+     <section class="panel rv" aria-labelledby="sd"><div class="panel-h"><h2 class="t-h2" id="sd">${esc(p.sec.t)}</h2><div class="ph-tools"><button class="lnk" type="button" data-toast="Editing isn't part of this prototype">${esc(p.sec.a)}</button><button class="icon-b tgl" type="button" aria-expanded="true" aria-controls="sdw" aria-label="Hide ${esc(p.sec.t.toLowerCase())}" data-name="${esc(p.sec.t.toLowerCase())}">${ic('arrow-up-s-line')}</button></div></div>
+       <div class="dlw" id="sdw"><dl class="dl">${dl(sec)}</dl></div></section>
+     <section class="panel rv" aria-labelledby="pc"><div class="panel-h"><h2 class="t-h2" id="pc">People covered <span class="cnt num">(${(PEOPLE[p.id]||[]).length+1})</span></h2><div class="ph-tools"><button class="lnk" type="button" data-toast="Editing isn't part of this prototype">Update people covered</button><button class="icon-b tgl" type="button" aria-expanded="true" aria-controls="pcw" aria-label="Hide people covered" data-name="people covered">${ic('arrow-up-s-line')}</button></div></div>
+       <div class="dlw" id="pcw"><ul class="people">${[['Maria Vella','Policyholder (you)'],...(PEOPLE[p.id]||[])].map(([n,r],i)=>`<li><span class="pav t${i%4}" aria-hidden="true">${initials(n)}</span><span class="pnm"><span class="t-bm">${esc(n)}</span><small>${esc(r)}</small></span></li>`).join('')}</ul></div></section>
     </div>
     <div class="col">
      <section class="panel rv" aria-labelledby="py"><div class="panel-h"><h2 class="t-h2" id="py">Payments</h2><div class="ph-tools"><button class="icon-b tgl" type="button" aria-expanded="true" aria-controls="pyw" aria-label="Hide payments" data-name="payments">${ic('arrow-up-s-line')}</button></div></div>
@@ -1735,8 +1761,8 @@ function p2card(p){
   return `<article class="p2c" data-p2id="${p.id}"><span class="bg" style="--bg:url(data:image/webp;base64,UklGRuwDAABXRUJQVlA4IOADAADQIgCdASoqATMBPhkMhUIhBAUABABhLS3fj5MoXEXf0hclW3NeY1wAf//16/AP//2Pu+4BWbsOPXXi5OQ99snH8orel2vFycKp1cE8ogWS7LSjQ1TpUFcjgwD3r7wUdmP6t/xFmZrlQHlCP599OcIpvvlECofkGA3SYCJfoonSuaoucmpkS5SFGntNFZwwTGBu8y3AlLtnBNfviQ06pv94FQBAXkI4MA/EkZH5JA/2lyEjP4EXJzDsMvjsUn9cazq7w5VrxclQ8RJI+OFz4jcIFKgWS5cQI9Rb/bdtcFQpdrxcsn8kajEpKWlQLRNognE6WlQLJdr/HJNdpUCyXa8XJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5DeAAD+/9kfn+tefuRgB//z8z/+B//dPcYa/lk8KuMomP4BT8ZO8CeLoBEZ/RuEu77Ded+SIQf2ebU2anPHlwwlfa6TDwPQGxJQbEQc7BqSsw7vtgOYqdQl3Nvo/4fDfVU9BP6CxRv0nI0DZxMe6Q1KUr23oUAgNP80hWZ50Sh1n8vKAbJ6WKz8As6vJAX41AyAKkxpzF1YUbMtg8QWAx05RjyyP+4ASPi4ke9JMe86u8PM/w9qUYk+jcTmr1X80QDukVjcYFaZKaOVUE+UHKLn8ydWU0Nc5+kE14MDV8GvZE1MBE+pP5w30+fFhhGfSS1R3sCfLmNn+4UnrtTXW6k5iEmMk9ogAxBLtG5qJPecWosf1Ww/cNptXJOTfK3308AZJmjbT5F3v0hOtZdLMyAN5Iz41BETMpiWwWnYPxgQxucRkxzX3uXMlZPMXOqfCzACuj4fGDTCMyRD9Bf1AaljX5nE1mTOqnmRsbmr2Cct7B//Ck4ce5/PBmmP3dnI7GSwccMXZNt+/3bIyO9/YACExzoWxz5b/kPhG7TgWpBxMBqGdhgleN2ehuGKPfkmiaPnWzhKaX/FKDPEEUknJrGc4R7brZRdpbj4qmg1IDshtwmdEXDQgmVDsfMVJemEqjf/TphJiTVnVTAMZxrUC+oP3Fctai/WZq2aE4Mp7VHoYkeUKVQcNGKiv+bj4JrVA+qBPBZ92yAhcCLLwatxxJ8zEleIUqUOEBDeTUUK0WsUzBpwKUTMUeNXE0eBUApnwU1Gac2V7VGsiP9JWoCc5S7tzfU/yAXm4SLSKtGrs4EASEvU669IVYEDviXi0FORoLKqUlN1ZfWsqQWu0dYxeZvfnopdlpgTH85D4n2BUWpdgDUQ54hIZB/JNiftRRz3d49zzYaSheLSR4JDKiQPz1G1FEBF2Vkiwp8gBZiqKP+2QZMgAA==)" aria-hidden="true"></span><span class="bg2" style="--bg:url(data:image/webp;base64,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)" aria-hidden="true"></span>
    <div class="p2c-top"><span class="p2c-ic">${ic(p2icon(p))}</span>${p2chip(p.status)}</div>
    <p class="p2c-type">${esc(p.typeLabel)}</p><h3 class="p2c-title"><a href="#p2-policy-${p.id}">${esc(p.name)}</a></h3>
-   <div class="p2c-bot"><div class="p2c-tags">${p2tags(p).map((t,i)=>`<span class="p2tag">${ic(i?'shield-line':'calendar-line')}${esc(t)}</span>`).join('')}</div>
-    <dl class="p2c-dl"><div><dt>${esc((P2F[p.id]||['Insured'])[0])}</dt><dd title="${esc(p2lead(p))}">${esc((P2F[p.id]||[0,p2lead(p)])[1])}</dd></div><div><dt>Policy number</dt><dd class="num">${p.no}</dd></div></dl>
+   <div class="p2c-bot"><div class="p2c-tags"><span class="p2tag">${ic('calendar-line')}${esc(p2tags(p)[0])}</span></div>
+    <dl class="p2c-dl"><div><dt>${esc((P2F[p.id]||['Insured'])[0])}</dt><dd title="${esc(p2lead(p))}">${esc((P2F[p.id]||[0,p2lead(p)])[1])}</dd></div></dl>
     <div class="p2c-val">${p2bar(p)}${p2dates(p)}</div>
     <div class="p2c-act"><button class="glass" type="button" data-toast="The claims flow isn't part of this prototype">${ic('t-file-plus')}Open claim</button><button class="glass" type="button" data-toast="Renewal isn't part of this prototype">${ic('t-refresh')}Renew</button></div></div></article>`;
 }
