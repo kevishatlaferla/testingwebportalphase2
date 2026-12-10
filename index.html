@@ -727,7 +727,7 @@ kbd{font:500 12px/16px Inter,sans-serif;padding:2px 6px;border-radius:6px;backgr
 .p2c:has(.p2c-title a:focus-visible){box-shadow:0 0 0 2px #fff,0 0 0 4px var(--cyan)}
 .p2c-bot{margin-top:auto;height:168px;display:flex;flex-direction:column;justify-content:flex-end}
 .p2c-tags{display:flex;align-items:flex-start;gap:8px;padding-top:18px;height:44px;flex:none}
-.p2tag{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px 0 7px;border-radius:6px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);color:var(--on1);font-size:11px;line-height:16px;font-weight:500;letter-spacing:.1px;white-space:nowrap}
+.p2tag{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:6px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);color:var(--on1);font-size:11px;line-height:16px;font-weight:500;letter-spacing:.1px;white-space:nowrap}
 .p2tag .ic{font-size:12px;color:var(--on2)}
 .p2c-dl{display:grid;grid-template-columns:136px minmax(0,1fr);height:40px;margin:0;flex:none}
 .p2c-dl>div{min-width:0;padding-right:8px}
@@ -743,7 +743,7 @@ kbd{font:500 12px/16px Inter,sans-serif;padding:2px 6px;border-radius:6px;backgr
 .p2c .p2-dates{margin-top:4px}
 .p2c-act{display:flex;gap:8px;padding-top:8px;height:38px;flex:none;position:relative;z-index:1}
 .p2c-act .glass:first-child{flex:1}
-.p2c-act .glass:last-child{width:112px}
+.p2c-act .glass:last-child:not(:first-child){width:112px}
 
 /* expiring + expired cards (white) */
 .p2w{position:relative;width:354px;height:228px;border-radius:12px;background:#fff;box-shadow:var(--card-sh);padding:18px;display:flex;flex-direction:column;cursor:pointer;transition:box-shadow var(--dur-base) var(--ease-out),transform var(--dur-base) var(--ease-out)}
@@ -1243,23 +1243,29 @@ const P=[
  {id:'hm-0029911',no:'HM-0029911',type:'Home',typeLabel:'Property cover',icon:'home-4-line',name:'Holiday Flat',mL:'Address',mV:'Triq il-Wied, Xlendi',sub:'Triq il-Wied, Xlendi, Gozo',cover:'Buildings only',start:'2025-03-01',end:'2026-02-28',freq:1,inst:24.10,
   extra:[['Sum insured','€190,000.00'],['Excess','€250.00']],
   sec:{t:'Property details',a:'Update property details',f:[['Property type','Flat'],['Year built','2005'],['Floor area','85 m²'],['Rebuild value','€190,000.00'],['Contents value','Not covered'],['Security','Door locks']]},claims:[]},
- /* Prototype 1 only (p1:true keeps them out of Prototype 2) */
- {p1:true,id:'pt-0003318',no:'PT-0003318',type:'Pet',typeLabel:'Pet insurance',icon:'bear-smile-line',name:'Lucy, Corgi',mL:'Cover',mV:'Lifetime, €4,000.00 vet fees',sub:'Corgi, 3 years old',cover:'Lifetime',start:'2026-04-18',end:'2027-04-17',freq:1,inst:21.60,
+ /* added later; shown in both prototypes */
+ {id:'pt-0003318',no:'PT-0003318',type:'Pet',typeLabel:'Pet insurance',icon:'bear-smile-line',name:'Lucy, Corgi',mL:'Cover',mV:'Lifetime, €4,000.00 vet fees',sub:'Corgi, 3 years old',cover:'Lifetime',start:'2026-04-18',end:'2027-04-17',freq:1,inst:21.60,
   extra:[['Vet fees limit','€4,000.00'],['Excess','€60.00']],
   sec:{t:'Pet details',a:'Update pet details',f:[['Name','Lucy'],['Breed','Corgi'],['Age','3 years'],['Microchip','Registered'],['Neutered','Yes'],['Vet practice','St Julian’s Vet Clinic']]},claims:[]},
- {p1:true,id:'mt-0035107',no:'MT-0035107',type:'Motor',typeLabel:'Motor insurance',icon:'car-line',name:'Comprehensive Plus',mL:'Plate number',mV:'NBK 412',sub:'Toyota Corolla, NBK 412',cover:'Comprehensive Plus',start:'2026-08-22',end:'2027-08-21',freq:1,inst:58.40,
+ {id:'mt-0035107',no:'MT-0035107',type:'Motor',typeLabel:'Motor insurance',icon:'car-line',name:'Comprehensive Plus',mL:'Plate number',mV:'NBK 412',sub:'Toyota Corolla, NBK 412',cover:'Comprehensive Plus',start:'2026-08-22',end:'2027-08-21',freq:1,inst:58.40,
   extra:[['Vehicle value','€24,900.00'],['Excess','€200.00']],
   sec:{t:'Vehicle details',a:'Update vehicle details',f:[['Make and model','Toyota Corolla'],['Registration','NBK 412'],['Year','2024'],['Main driver','Maria Vella'],['Named drivers','1'],['Parking','Residential garage']]},claims:[]},
- {p1:true,id:'hm-0051264',no:'HM-0051264',type:'Home',typeLabel:'Property cover',icon:'building-2-line',name:'Sliema Apartment',mL:'Address',mV:'42, Triq it-Torri',sub:'42, Triq it-Torri, Sliema, Malta',cover:'Buildings and contents',start:'2026-09-01',end:'2027-08-31',freq:3,inst:142.50,
+ {id:'hm-0051264',no:'HM-0051264',type:'Home',typeLabel:'Property cover',icon:'building-2-line',name:'Sliema Apartment',mL:'Address',mV:'42, Triq it-Torri',sub:'42, Triq it-Torri, Sliema, Malta',cover:'Buildings and contents',start:'2026-09-01',end:'2027-08-31',freq:3,inst:142.50,
   extra:[['Sum insured','€360,000.00'],['Excess','€250.00']],
   sec:{t:'Property details',a:'Update property details',f:[['Property type','Apartment'],['Year built','2016'],['Floor area','120 m²'],['Rebuild value','€360,000.00'],['Contents value','€40,000.00'],['Security','Intercom and door locks']]},claims:[]}
 ];
-P.forEach(p=>{p.s=D(p.start);p.e=D(p.end);const left=days(TODAY,p.e);p.left=left;
+/* Prototype 2 only */
+const P2ONLY=[
+ {id:'mt-0041876',no:'MT-0041876',type:'Motor',typeLabel:'Motor insurance',icon:'car-line',name:'Fully Comprehensive',mL:'Plate number',mV:'PKN 318',sub:'Kia Picanto, PKN 318',cover:'Fully Comprehensive',start:'2026-05-09',end:'2027-05-08',freq:1,inst:39.80,
+  extra:[['Vehicle value','€12,400.00'],['Excess','€150.00']],
+  sec:{t:'Vehicle details',a:'Update vehicle details',f:[['Make and model','Kia Picanto'],['Registration','PKN 318'],['Year','2023'],['Main driver','Maria Vella'],['Named drivers','0'],['Parking','On street']]},claims:[]}];
+const PALL=[...P,...P2ONLY];
+PALL.forEach(p=>{p.s=D(p.start);p.e=D(p.end);const left=days(TODAY,p.e);p.left=left;
   p.status=left<0?'expired':left<=60?'expiring':'active';
   p.pct=Math.max(0,Math.min(100,Math.round((TODAY-p.s)/(p.e-p.s)*100)));
   p.pays=[];for(let d=new Date(p.s);d<p.e;d=addM(d,p.freq))p.pays.push(new Date(d));
   p.premium=p.inst*p.pays.length;});
-const byId=id=>P.find(p=>p.id===id);
+const byId=id=>PALL.find(p=>p.id===id);
 /* Prototype 1: people covered by each policy (fictional names). The policyholder, Maria Vella, comes first. */
 const PEOPLE={'hm-0047193':[['Ġużeppi Camilleri','Spouse'],['Luke Camilleri','Son'],['Leah Camilleri','Daughter']],
  'mt-0031882':[['Kurt Zammit','Partner, named driver']],
@@ -1580,8 +1586,8 @@ const RECENT=['Windscreen claim','Policy schedule','MS9886'];
 let opts=[],act=-1;
 function hl(text,q){const t=esc(text);if(!q)return t;const i=text.toLowerCase().indexOf(q.toLowerCase());if(i<0)return t;return esc(text.slice(0,i))+'<mark>'+esc(text.slice(i,i+q.length))+'</mark>'+esc(text.slice(i+q.length));}
 function renderSx(){const q=sxIn.value.trim();opts=[];let h='';
-  const pol=q?P.filter(p=>!p.p1).filter(p=>[p.name,p.no,p2sub(p),p.typeLabel,p.mV].some(v=>v.toLowerCase().includes(q.toLowerCase()))):[];
-  const ren=P.filter(p=>!p.p1).filter(p=>p.status==='expiring');
+  const pol=q?PALL.filter(p=>[p.name,p.no,p2sub(p),p.typeLabel,p.mV].some(v=>v.toLowerCase().includes(q.toLowerCase()))):[];
+  const ren=PALL.filter(p=>p.status==='expiring');
   const actions=[...ren.map(p=>({i:'refresh-line',t:`Renew ${p.name}`,s:`Renews in ${p.left} days, ${fmt(p.e)}`,go:'toast',msg:"Renewal isn't part of this prototype"})),
     {i:'file-add-line',t:'Open a claim',s:'Report damage, loss or an incident',go:'toast',msg:"The claims flow isn't part of this prototype"},
     {i:'download-2-line',t:'Download policy schedule',s:'Home insurance, HM-0047193',go:'toast',msg:"Downloads aren't part of this prototype"},
@@ -1590,7 +1596,7 @@ function renderSx(){const q=sxIn.value.trim();opts=[];let h='';
   const opt=(o,body)=>{const id='o'+opts.length;opts.push(o);return `<div class="opt" role="option" id="${id}" aria-selected="false" data-i="${opts.length-1}">${body}</div>`;};
   if(!q){
     h=`<div class="sx-cols"><div class="sx-group" role="group" aria-labelledby="g1"><h3 class="t-cap" id="g1">Recent searches</h3>${RECENT.map(r=>opt({go:'fill',v:r},`<span class="oi">${ic('history-line')}</span><span class="ot"><b>${esc(r)}</b></span>`)).join('')}
-      <h3 class="t-cap" style="margin-top:6px">Your policies</h3>${P.filter(p=>!p.p1).filter(p=>p.status!=='expired').slice(0,3).map(p=>opt({go:'policy',id:p.id},`<span class="oi">${ic(p.icon)}</span><span class="ot"><b>${esc(p.name)}</b><small class="num">${esc(p.typeLabel)} · ${p.no}</small></span>${chip(p.status)}`)).join('')}</div>
+      <h3 class="t-cap" style="margin-top:6px">Your policies</h3>${PALL.filter(p=>p.status!=='expired').slice(0,3).map(p=>opt({go:'policy',id:p.id},`<span class="oi">${ic(p.icon)}</span><span class="ot"><b>${esc(p.name)}</b><small class="num">${esc(p.typeLabel)} · ${p.no}</small></span>${chip(p.status)}`)).join('')}</div>
       <div class="sx-group" role="group" aria-labelledby="g2"><h3 class="t-cap" id="g2">Suggested</h3>${acts.map(a=>opt(a,`<span class="oi">${ic(a.i)}</span><span class="ot"><b>${esc(a.t)}</b><small class="num">${esc(a.s)}</small></span>`)).join('')}</div></div>`;
   }else{
     h=`<div class="sx-group" role="group" aria-labelledby="g3"><h3 class="t-cap" id="g3">Policies <span class="num">(${pol.length})</span></h3>${pol.map(p=>opt({go:'policy',id:p.id},`<span class="oi">${ic(p.icon)}</span><span class="ot"><b>${hl(p.name,q)}</b><small class="num">${hl(p.typeLabel,q)} · ${hl(p.no,q)} · ${hl(p2sub(p),q)}</small></span>${chip(p.status)}`)).join('')||'<p class="sx-empty t-bs">No policies match.</p>'}</div>`
@@ -1923,14 +1929,18 @@ $('#navSettings').addEventListener('click',openSet);
 /* =====================================================================
    TEST PROTOTYPE 2
    ===================================================================== */
-const P2P=P.filter(p=>!p.p1);
+const P2P=PALL;
 const P2EL=$('#p2'),P2OV=$('#p2Ov'),P2DET=$('#p2Det');
 const p2st={sort:'end',id:null,savedY:0,rails:{},rem:{}};
 /* study change 4: every card shows the same fields, led by one distinguishing detail */
 const P2X={'hm-0047193':'18, Triq il-Kbira, Sliema','mt-0031882':'Toyota Yaris Hybrid, MS9886','hl-0019455':'You and 4 family members','tr-0008127':'Europe, up to 31 days a trip',
- 'pt-0002291':'Beagle, 4 years old','hm-0039920':'Triq ix-Xatt, Marsaskala','mt-0027764':'Kia Picanto, GBX 207','tr-0007450':'Lisbon, 10 Jul to 24 Jul 2026','hm-0029911':'Triq il-Wied, Xlendi, Gozo'};
+ 'pt-0002291':'Beagle, 4 years old','pt-0003318':'Corgi, 3 years old','mt-0035107':'Toyota Corolla, NBK 412','hm-0051264':'42, Triq it-Torri, Sliema','mt-0041876':'Kia Picanto, PKN 318','hm-0039920':'Triq ix-Xatt, Marsaskala','mt-0027764':'Kia Picanto, GBX 207','tr-0007450':'Lisbon, 10 Jul to 24 Jul 2026','hm-0029911':'Triq il-Wied, Xlendi, Gozo'};
 const p2lead=p=>P2X[p.id]||p.sub;
-const P2F={'hm-0047193':['Property','18, Triq il-Kbira'],'mt-0031882':['Vehicle','Yaris, MS9886'],'hl-0019455':['People covered','5 family members'],'tr-0008127':['Region','Europe'],'pt-0002291':['Pet','Beagle, 4 years']};
+const P2F={'hm-0047193':['Property','18, Triq il-Kbira'],'mt-0031882':['Vehicle','Yaris, MS9886'],'hl-0019455':['People covered','5 family members'],'tr-0008127':['Region','Europe'],'pt-0002291':['Pet','Beagle, 4 years'],
+ 'pt-0003318':['Pet','Corgi, 3 years'],'mt-0035107':['Vehicle','Corolla, NBK 412'],'hm-0051264':['Property','42, Triq it-Torri'],'mt-0041876':['Vehicle','Picanto, PKN 318']};
+/* card tags: two short facts that the card does not already show (as in the mockup: Apartment, 150 m²) */
+const P2TAGS={'hm-0047193':['Penthouse','240 m²'],'mt-0031882':['Private car','Roadside assist'],'hl-0019455':['Silver plan','Malta and Europe'],'tr-0008127':['2 travellers','Up to 31 days'],
+ 'pt-0002291':['Lifetime cover','Microchipped'],'pt-0003318':['Lifetime cover','Neutered'],'mt-0035107':['Private car','Garage parking'],'hm-0051264':['Apartment','120 m²'],'mt-0041876':['City car','Roadside assist']};
 /* study change 9: plain labels ("dependents" becomes "people covered") */
 const p2sub=p=>p.sub.replace('4 dependents','4 family members');
 const p2act=a=>a.replace('Update dependents','Update people covered');
@@ -1964,10 +1974,10 @@ function p2card(p){
   return `<article class="p2c" data-p2id="${p.id}"><span class="bg" style="--bg:url(data:image/webp;base64,UklGRuwDAABXRUJQVlA4IOADAADQIgCdASoqATMBPhkMhUIhBAUABABhLS3fj5MoXEXf0hclW3NeY1wAf//16/AP//2Pu+4BWbsOPXXi5OQ99snH8orel2vFycKp1cE8ogWS7LSjQ1TpUFcjgwD3r7wUdmP6t/xFmZrlQHlCP599OcIpvvlECofkGA3SYCJfoonSuaoucmpkS5SFGntNFZwwTGBu8y3AlLtnBNfviQ06pv94FQBAXkI4MA/EkZH5JA/2lyEjP4EXJzDsMvjsUn9cazq7w5VrxclQ8RJI+OFz4jcIFKgWS5cQI9Rb/bdtcFQpdrxcsn8kajEpKWlQLRNognE6WlQLJdr/HJNdpUCyXa8XJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5DeAAD+/9kfn+tefuRgB//z8z/+B//dPcYa/lk8KuMomP4BT8ZO8CeLoBEZ/RuEu77Ded+SIQf2ebU2anPHlwwlfa6TDwPQGxJQbEQc7BqSsw7vtgOYqdQl3Nvo/4fDfVU9BP6CxRv0nI0DZxMe6Q1KUr23oUAgNP80hWZ50Sh1n8vKAbJ6WKz8As6vJAX41AyAKkxpzF1YUbMtg8QWAx05RjyyP+4ASPi4ke9JMe86u8PM/w9qUYk+jcTmr1X80QDukVjcYFaZKaOVUE+UHKLn8ydWU0Nc5+kE14MDV8GvZE1MBE+pP5w30+fFhhGfSS1R3sCfLmNn+4UnrtTXW6k5iEmMk9ogAxBLtG5qJPecWosf1Ww/cNptXJOTfK3308AZJmjbT5F3v0hOtZdLMyAN5Iz41BETMpiWwWnYPxgQxucRkxzX3uXMlZPMXOqfCzACuj4fGDTCMyRD9Bf1AaljX5nE1mTOqnmRsbmr2Cct7B//Ck4ce5/PBmmP3dnI7GSwccMXZNt+/3bIyO9/YACExzoWxz5b/kPhG7TgWpBxMBqGdhgleN2ehuGKPfkmiaPnWzhKaX/FKDPEEUknJrGc4R7brZRdpbj4qmg1IDshtwmdEXDQgmVDsfMVJemEqjf/TphJiTVnVTAMZxrUC+oP3Fctai/WZq2aE4Mp7VHoYkeUKVQcNGKiv+bj4JrVA+qBPBZ92yAhcCLLwatxxJ8zEleIUqUOEBDeTUUK0WsUzBpwKUTMUeNXE0eBUApnwU1Gac2V7VGsiP9JWoCc5S7tzfU/yAXm4SLSKtGrs4EASEvU669IVYEDviXi0FORoLKqUlN1ZfWsqQWu0dYxeZvfnopdlpgTH85D4n2BUWpdgDUQ54hIZB/JNiftRRz3d49zzYaSheLSR4JDKiQPz1G1FEBF2Vkiwp8gBZiqKP+2QZMgAA==)" aria-hidden="true"></span><span class="bg2" style="--bg:url(data:image/webp;base64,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)" aria-hidden="true"></span>
    <div class="p2c-top"><span class="p2c-ic">${ic(p2icon(p))}</span>${p2chip(p.status)}</div>
    <p class="p2c-type">${esc(p.typeLabel)}</p><h3 class="p2c-title"><a href="#p2-policy-${p.id}">${esc(p.name)}</a></h3>
-   <div class="p2c-bot"><div class="p2c-tags"><span class="p2tag">${ic('calendar-line')}${esc(p2tags(p)[0])}</span></div>
+   <div class="p2c-bot"><div class="p2c-tags">${(P2TAGS[p.id]||p2tags(p)).map(t=>`<span class="p2tag">${esc(t)}</span>`).join('')}</div>
     <dl class="p2c-dl"><div><dt>${esc((P2F[p.id]||['Insured'])[0])}</dt><dd title="${esc(p2lead(p))}">${esc((P2F[p.id]||[0,p2lead(p)])[1])}</dd></div></dl>
     <div class="p2c-val">${p2bar(p)}${p2dates(p)}</div>
-    <div class="p2c-act"><button class="glass" type="button" data-toast="The claims flow isn't part of this prototype">${ic('t-file-plus')}Open claim</button><button class="glass" type="button" data-toast="Renewal isn't part of this prototype">${ic('t-refresh')}Renew</button></div></div></article>`;
+    <div class="p2c-act"><button class="glass" type="button" data-toast="The claims flow isn't part of this prototype">${ic('t-file-plus')}Open claim</button></div></div></article>`;
 }
 function p2white(p){
   return `<article class="p2w ${p.status}" data-p2id="${p.id}">
