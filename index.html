@@ -330,7 +330,7 @@ kbd{font:500 12px/16px Inter,sans-serif;padding:2px 6px;border-radius:6px;backgr
 .dl dd .muted{color:var(--text-3)}
 /* payment schedule timeline */
 .ps-w{padding:4px 20px 20px;background:var(--sec-bg)}
-.ps-h{padding:16px 0 12px;border-top:1px solid #e0e0e0;font-size:14px;line-height:20px;font-weight:550;color:var(--teal)}
+.ps-h{padding:16px 0 12px;border-top:1px solid #e0e0e0;font-size:14px;line-height:20px;font-weight:550;letter-spacing:0;color:var(--teal)}
 .ps{list-style:none;margin:0;padding:0}
 .ps-i{position:relative;display:grid;grid-template-columns:24px minmax(0,1fr) auto;column-gap:14px;align-items:start;padding-bottom:22px}
 .ps-i.end{padding-bottom:0}
@@ -342,7 +342,7 @@ kbd{font:500 12px/16px Inter,sans-serif;padding:2px 6px;border-radius:6px;backgr
 .ps-i.paid .ps-dot{background:var(--forest);color:var(--mint);box-shadow:none}
 .ps-i.claim .ps-dot{background:var(--mint);color:var(--forest);box-shadow:none}
 .ps-d{font-family:Inter,system-ui,sans-serif;font-size:20px;line-height:28px;font-weight:400;letter-spacing:-0.48px;color:#0e0f0c} /* same as the field value style */
-.ps-s{margin-top:2px;font-size:15px;line-height:22px;color:var(--text-3)}
+.ps-s{margin-top:2px;font-size:13px;line-height:20px;letter-spacing:0;color:var(--text-3)}
 .ps-i.now .ps-s{color:var(--teal);font-weight:500}
 .ps-o{width:32px;height:32px;margin-top:1px;border:0;border-radius:50%;background:none;display:grid;place-items:center;font-size:18px;color:var(--ink);transition:background var(--dur-fast) ease}
 .ps-o:hover{background:#e4e6e3}
@@ -381,6 +381,8 @@ kbd{font:500 12px/16px Inter,sans-serif;padding:2px 6px;border-radius:6px;backgr
 .cl-i:last-child{border-bottom:0}
 .cl-i .oi{width:36px;height:36px;border-radius:10px;background:#fff;color:var(--teal);display:grid;place-items:center;font-size:18px;flex:none}
 .cl-t{font-weight:500;color:var(--ink)}
+/* status chips keep Body M tracking inside field values */
+.dl dd .chip{letter-spacing:.14px}
 /* claim titles and people names use the field value style */
 .clist .cl-t.t-bl,.people .pnm .t-bm{font-family:Inter,system-ui,sans-serif;font-size:20px;line-height:28px;font-weight:400;letter-spacing:-0.48px;color:#0e0f0c}
 .cl-m{margin-top:2px;color:var(--text-3)}
@@ -408,13 +410,13 @@ kbd{font:500 12px/16px Inter,sans-serif;padding:2px 6px;border-radius:6px;backgr
 .pav.t3{background:#fff;color:var(--forest);box-shadow:inset 0 0 0 1px #d6d8d5}
 .pnm{display:flex;flex-direction:column;min-width:0}
 .pnm .t-bm{font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pnm small{font-size:13px;line-height:18px;color:var(--text-3)}
+.pnm small{font-size:13px;line-height:20px;letter-spacing:0;color:var(--text-3)}
 @media (max-width:720px){.people{grid-template-columns:minmax(0,1fr)}.people li:nth-last-child(-n+2):nth-child(odd){border-bottom:1px solid #e0e0e0}.people li:last-child{border-bottom:0}}
 .doc{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #e0e0e0}
 .doc:last-child{border-bottom:0}
 .doc .oi{width:36px;height:36px;border-radius:10px;background:#fff;color:var(--teal);display:grid;place-items:center;font-size:18px;flex:none}
 .doc .dt{flex:1}
-.doc .dt small{display:block;color:var(--text-3);font-size:13px;line-height:18px}
+.doc .dt small{display:block;color:var(--text-3);font-size:13px;line-height:20px;letter-spacing:0}
 .docs{padding-bottom:10px}
 .help{padding:20px;background:var(--forest);color:#fff;border-color:var(--forest)}
 .help p{color:#cfe9cf;margin:6px 0 14px}
@@ -441,6 +443,10 @@ kbd{font:500 12px/16px Inter,sans-serif;padding:2px 6px;border-radius:6px;backgr
 .ok{color:var(--positive);font-weight:600}
 .bad{color:var(--negative);font-weight:600}
 .spec.narrow{max-width:880px}
+.spec.all td:first-child{min-width:190px}
+.spec.all td:last-child{white-space:normal;min-width:120px}
+.spec.all td:nth-child(2){min-width:200px}
+.spec tr.spec-g th{padding:20px 10px 8px;font-size:14px;line-height:20px;font-weight:600;color:var(--ink);border-bottom:1px solid #dcdcdc}
 .notes .lead{max-width:760px;color:var(--text-2);margin-top:8px}
 
 /* ---------- shared-element ghosts, popover, toast ---------- */
@@ -974,13 +980,78 @@ kbd{font:500 12px/16px Inter,sans-serif;padding:2px 6px;border-radius:6px;backgr
           </tbody>
         </table></div>
         <p class="t-bs" style="color:var(--text-3);margin-top:8px">Numerals: <code>.num</code> sets <code>font-variant-numeric: tabular-nums lining-nums</code> and stops wrapping, so amounts and dates line up in columns.</p>
-        <h3 class="t-h3" style="margin:24px 0 8px">Policy details and Property details sections, exact Figma values</h3>
-        <div class="scroll"><table class="spec"><thead><tr><th>Element</th><th>Family</th><th>Weight</th><th>Size</th><th>Line height</th><th>Letter spacing</th><th>Colour</th></tr></thead><tbody>
-          <tr><td>Section title, e.g. Policy details</td><td class="m">Inter</td><td class="m">Medium 500</td><td class="m num">20 px</td><td class="m num">28 px</td><td class="m num">−0.5 px</td><td class="m num">#012D28</td></tr>
-          <tr><td>Section action (Link large)</td><td class="m">Inter</td><td class="m">Medium 500</td><td class="m num">16 px</td><td class="m num">24 px</td><td class="m num">0.16 px</td><td class="m num">#0E0F0C</td></tr>
-          <tr><td>Field label, e.g. Policy number</td><td class="m">Inter</td><td class="m">Semi Bold, weight 550</td><td class="m num">14 px</td><td class="m num">20 px</td><td class="m num">0</td><td class="m num">#085950</td></tr>
-          <tr><td>Field value, e.g. #HM-0047193</td><td class="m">Inter</td><td class="m">Regular 400</td><td class="m num">20 px</td><td class="m num">28 px</td><td class="m num">−0.48 px</td><td class="m num">#0E0F0C</td></tr>
-          <tr><td>Status value, Active</td><td class="m">Inter</td><td class="m">Regular 400</td><td class="m num">20 px</td><td class="m num">22 px</td><td class="m num">0</td><td class="m num">#107C10</td></tr>
+        <h3 class="t-h3" style="margin:24px 0 8px">Every text style in Prototype 1</h3>
+        <p class="t-bs" style="color:var(--text-3);margin:0 0 8px">All text is Inter. Token names match the type scale above, plus Section title, Field label and Field value from Figma. "Custom" means the style is only used by that component.</p>
+        <div class="scroll"><table class="spec all"><thead><tr><th>Element</th><th>Example</th><th>Size / line</th><th>Weight</th><th>Tracking</th><th>Colour</th><th>Token</th></tr></thead><tbody>
+        <tr class="spec-g"><th colspan="7" scope="colgroup">Overview: cards view</th></tr>
+        <tr><td>Sidebar tooltip</td><td>Overview</td><td class="m num">13 / 20</td><td class="m">Regular 400</td><td class="m num">0</td><td class="m num">#FFFFFF</td><td class="m">Body S</td></tr>
+        <tr><td>Sidebar avatar initials</td><td>MV</td><td class="m num">12 / 22</td><td class="m">Semi Bold 600</td><td class="m num">+0.4 px</td><td class="m num">#9FD89F</td><td class="m">Custom</td></tr>
+        <tr><td>Page title</td><td>Overview</td><td class="m num">32 / 38</td><td class="m">Medium 500</td><td class="m num">−0.64 px</td><td class="m num">#191F1C</td><td class="m">H1</td></tr>
+        <tr><td>Stat tile label</td><td>Active</td><td class="m num">14 / 20</td><td class="m">Medium 500</td><td class="m num">+0.21 px</td><td class="m num">#FFFFFF</td><td class="m">Label</td></tr>
+        <tr><td>Stat tile value</td><td>8</td><td class="m num">38 / 40</td><td class="m">Semi Bold 600</td><td class="m num">−0.75 px</td><td class="m num">#FFFFFF</td><td class="m">Display</td></tr>
+        <tr><td>Stat tile link</td><td>Purchase · Add manually</td><td class="m num">14 / 22</td><td class="m">Semi Bold 600</td><td class="m num">+0.175 px</td><td class="m num">#FFFFFF · #0E0F0C</td><td class="m">Link</td></tr>
+        <tr><td>Stat tile title</td><td>Missing a policy?</td><td class="m num">22 / 28</td><td class="m">Semi Bold 600</td><td class="m num">−0.33 px</td><td class="m num">#0E0F0C</td><td class="m">H2</td></tr>
+        <tr><td>View switch</td><td>Cards · Timeline</td><td class="m num">14 / 20</td><td class="m">Medium 500</td><td class="m num">+0.21 px</td><td class="m num">#0E0F0C selected · #6A6C6A</td><td class="m">Label</td></tr>
+        <tr><td>Section title</td><td>All your active policies</td><td class="m num">22 / 28</td><td class="m">Semi Bold 600</td><td class="m num">−0.33 px</td><td class="m num">#191F1C</td><td class="m">H2</td></tr>
+        <tr><td>Section count</td><td>(8)</td><td class="m num">22 / 28</td><td class="m">Regular 400</td><td class="m num">−0.33 px</td><td class="m num">#6A6C6A</td><td class="m">H2, Regular</td></tr>
+        <tr><td>Small button</td><td>Filter · Sort · Show all 12 payments</td><td class="m num">12 / 16</td><td class="m">Semi Bold 600</td><td class="m num">0</td><td class="m num">#374151</td><td class="m">Custom</td></tr>
+        <tr><td>Status chip</td><td>Active · Expiring · Expired</td><td class="m num">14 / 22</td><td class="m">Regular 400</td><td class="m num">+0.14 px</td><td class="m num">#FFFFFF · #012D28 · #B01212</td><td class="m">Body M</td></tr>
+        <tr><td>Open claims badge</td><td>2</td><td class="m num">13 / 13</td><td class="m">Semi Bold 600</td><td class="m num">+0.14 px</td><td class="m num">#FFFFFF</td><td class="m">Custom</td></tr>
+        <tr><td>Open claims tooltip</td><td>2 open claims</td><td class="m num">12 / 16</td><td class="m">Medium 500</td><td class="m num">+0.14 px</td><td class="m num">#FFFFFF</td><td class="m">Custom</td></tr>
+        <tr><td>Card policy type</td><td>Home insurance</td><td class="m num">14 / 16</td><td class="m">Regular 400</td><td class="m num">+0.14 px</td><td class="m num">#025950</td><td class="m">Body M, 16 line height</td></tr>
+        <tr><td>Card title</td><td>Triplex Penthouse</td><td class="m num">20 / 28</td><td class="m">Medium 500</td><td class="m num">−0.5 px</td><td class="m num">#191F1C</td><td class="m">H3</td></tr>
+        <tr><td>Card field label</td><td>Address</td><td class="m num">12 / 16</td><td class="m">Regular 400</td><td class="m num">−0.3 px</td><td class="m num">#012D28</td><td class="m">Custom</td></tr>
+        <tr><td>Card field value</td><td>18, Triq il-Kbira</td><td class="m num">12 / 20</td><td class="m">Medium 500</td><td class="m num">+0.14 px</td><td class="m num">#0E0F0C</td><td class="m">Custom</td></tr>
+        <tr><td>Card bar dates</td><td>07 Oct 2026</td><td class="m num">12 / 16</td><td class="m">Medium 500</td><td class="m num">−0.24 px</td><td class="m num">#012420</td><td class="m">Caption</td></tr>
+        <tr><td>Card button</td><td>Open claim · Renew</td><td class="m num">14 / 22</td><td class="m">Regular 400</td><td class="m num">+0.14 px</td><td class="m num">#202B20 · #0E0F0C</td><td class="m">Body M</td></tr>
+        <tr><td>Footer note</td><td>Sample data for a prototype…</td><td class="m num">13 / 20</td><td class="m">Regular 400</td><td class="m num">0</td><td class="m num">#6A6C6A</td><td class="m">Body S</td></tr>
+        <tr class="spec-g"><th colspan="7" scope="colgroup">Overview: timeline view and calendar</th></tr>
+        <tr><td>Legend</td><td>Start · Payment</td><td class="m num">13 / 20</td><td class="m">Regular 400</td><td class="m num">0</td><td class="m num">#3D423E</td><td class="m">Body S</td></tr>
+        <tr><td>Month, group and column labels</td><td>Jan 2026 · Active · Policy</td><td class="m num">12 / 16</td><td class="m">Medium 500</td><td class="m num">−0.24 px</td><td class="m num">#6A6C6A</td><td class="m">Caption</td></tr>
+        <tr><td>Current month</td><td>Dec 2026</td><td class="m num">12 / 16</td><td class="m">Semi Bold 600</td><td class="m num">−0.24 px</td><td class="m num">#0E0F0C</td><td class="m">Caption, Semi Bold</td></tr>
+        <tr><td>Today pill</td><td>Today 10 Dec 2026</td><td class="m num">12 / 18</td><td class="m">Semi Bold 600</td><td class="m num">+0.14 px</td><td class="m num">#FFFFFF</td><td class="m">Custom</td></tr>
+        <tr><td>Row title</td><td>Comprehensive Cover</td><td class="m num">14 / 22</td><td class="m">Medium 500</td><td class="m num">+0.14 px</td><td class="m num">#0E0F0C</td><td class="m">Body M, Medium</td></tr>
+        <tr><td>Row dates</td><td>14 Mar 2026 to 13 Mar 2027</td><td class="m num">12 / 16</td><td class="m">Regular 400</td><td class="m num">+0.14 px</td><td class="m num">#6A6C6A</td><td class="m">Custom</td></tr>
+        <tr><td>Renewal tag</td><td>Renews in 9 days</td><td class="m num">12 / 18</td><td class="m">Semi Bold 600</td><td class="m num">+0.14 px</td><td class="m num">#012D28</td><td class="m">Custom</td></tr>
+        <tr><td>Calendar link</td><td>Today</td><td class="m num">16 / 24</td><td class="m">Medium 500</td><td class="m num">+0.16 px</td><td class="m num">#0E0F0C</td><td class="m">Link large</td></tr>
+        <tr><td>Calendar month</td><td>December 2026</td><td class="m num">20 / 28</td><td class="m">Medium 500</td><td class="m num">−0.5 px</td><td class="m num">#0E0F0C</td><td class="m">H3</td></tr>
+        <tr><td>Weekday letters</td><td>M · T · W</td><td class="m num">14 / 20</td><td class="m">Medium 500</td><td class="m num">−0.24 px</td><td class="m num">#6A6C6A</td><td class="m">Custom</td></tr>
+        <tr><td>Day number (Semi Bold on today and due dates)</td><td>11</td><td class="m num">18 / 24</td><td class="m">Regular 400 · Semi Bold 600</td><td class="m num">−0.2 px</td><td class="m num">#0E0F0C · past #6A6C6A</td><td class="m">Custom</td></tr>
+        <tr><td>Selected day label</td><td>Thursday, today</td><td class="m num">12 / 16</td><td class="m">Medium 500</td><td class="m num">−0.24 px</td><td class="m num">#6A6C6A</td><td class="m">Caption</td></tr>
+        <tr><td>Selected day date</td><td>10 Dec 2026</td><td class="m num">22 / 28</td><td class="m">Semi Bold 600</td><td class="m num">−0.33 px</td><td class="m num">#191F1C</td><td class="m">H2</td></tr>
+        <tr><td>Selected day text</td><td>Nothing needs attention on this date.</td><td class="m num">14 / 22</td><td class="m">Regular 400</td><td class="m num">+0.14 px</td><td class="m num">#6A6C6A</td><td class="m">Body M</td></tr>
+        <tr class="spec-g"><th colspan="7" scope="colgroup">Policy details</th></tr>
+        <tr><td>Back link</td><td>Back to Overview</td><td class="m num">14 / 20</td><td class="m">Medium 500</td><td class="m num">+0.14 px</td><td class="m num">#191F1C</td><td class="m">Custom</td></tr>
+        <tr><td>Hero title</td><td>Triplex Penthouse</td><td class="m num">34 / 30</td><td class="m">Medium 500</td><td class="m num">−0.7 px</td><td class="m num">#085950</td><td class="m">Custom (Figma hero)</td></tr>
+        <tr><td>Hero subtitle</td><td>18, Triq il-Kbira, Sliema, Malta</td><td class="m num">18 / 19.5</td><td class="m">Regular 400</td><td class="m num">−0.4 px</td><td class="m num">#555555</td><td class="m">Custom (Figma hero)</td></tr>
+        <tr><td>Days left</td><td>300 days left</td><td class="m num">22 / 28</td><td class="m">Semi Bold 600</td><td class="m num">−0.22 px</td><td class="m num">#222222</td><td class="m">Custom (Figma hero)</td></tr>
+        <tr><td>Section title</td><td>Policy details</td><td class="m num">20 / 28</td><td class="m">Medium 500</td><td class="m num">−0.5 px</td><td class="m num">#012D28</td><td class="m">Section title</td></tr>
+        <tr><td>Section count</td><td>(2)</td><td class="m num">20 / 28</td><td class="m">Regular 400</td><td class="m num">−0.5 px</td><td class="m num">#6B7280</td><td class="m">Section title, Regular</td></tr>
+        <tr><td>Section action</td><td>Update policy details · Open</td><td class="m num">16 / 24</td><td class="m">Medium 500</td><td class="m num">+0.16 px</td><td class="m num">#0E0F0C</td><td class="m">Link large</td></tr>
+        <tr><td>Field label</td><td>Policy number · Payment schedule</td><td class="m num">14 / 20</td><td class="m">Semi Bold, weight 550</td><td class="m num">0</td><td class="m num">#085950</td><td class="m">Field label</td></tr>
+        <tr><td>Field value</td><td>#HM-0047193 · Mon, 07 Dec 2026</td><td class="m num">20 / 28</td><td class="m">Regular 400</td><td class="m num">−0.48 px</td><td class="m num">#0E0F0C</td><td class="m">Field value</td></tr>
+        <tr><td>Field value, muted part</td><td>per year</td><td class="m num">20 / 28</td><td class="m">Regular 400</td><td class="m num">−0.48 px</td><td class="m num">#6A6C6A</td><td class="m">Field value</td></tr>
+        <tr><td>Status chip</td><td>Active</td><td class="m num">14 / 22</td><td class="m">Regular 400</td><td class="m num">+0.14 px</td><td class="m num">#FFFFFF</td><td class="m">Body M</td></tr>
+        <tr><td>Claim title</td><td>Water damage, kitchen ceiling</td><td class="m num">20 / 28</td><td class="m">Regular 400</td><td class="m num">−0.48 px</td><td class="m num">#0E0F0C</td><td class="m">Field value</td></tr>
+        <tr><td>Claim status chip</td><td>Under review</td><td class="m num">12 / 16</td><td class="m">Medium 500</td><td class="m num">+0.14 px</td><td class="m num">#012D28</td><td class="m">Custom</td></tr>
+        <tr><td>Claim amount</td><td>€1,850.00</td><td class="m num">16 / 24</td><td class="m">Semi Bold 600</td><td class="m num">+0.14 px</td><td class="m num">#012D28</td><td class="m">Custom</td></tr>
+        <tr><td>Person name</td><td>Maria Vella</td><td class="m num">20 / 28</td><td class="m">Regular 400</td><td class="m num">−0.48 px</td><td class="m num">#0E0F0C</td><td class="m">Field value</td></tr>
+        <tr><td>Avatar initials</td><td>MV</td><td class="m num">14 / 14</td><td class="m">Semi Bold 600</td><td class="m num">+0.4 px</td><td class="m num">Per avatar colour</td><td class="m">Custom</td></tr>
+        <tr><td>Secondary line</td><td>Opened 12 Nov 2026 · Policyholder (you) · Paid · €51.03 · PDF, 214 KB</td><td class="m num">13 / 20</td><td class="m">Regular 400</td><td class="m num">0</td><td class="m num">#6A6C6A</td><td class="m">Body S</td></tr>
+        <tr><td>Secondary line, next payment</td><td>Next payment · €51.03</td><td class="m num">13 / 20</td><td class="m">Medium 500</td><td class="m num">0</td><td class="m num">#085950</td><td class="m">Body S, Medium</td></tr>
+        <tr><td>Document name</td><td>Policy schedule</td><td class="m num">16 / 24</td><td class="m">Regular 400</td><td class="m num">−0.08 px</td><td class="m num">#191F1C</td><td class="m">Body L</td></tr>
+        <tr><td>Help box title</td><td>Something happened?</td><td class="m num">20 / 28</td><td class="m">Medium 500</td><td class="m num">−0.5 px</td><td class="m num">#FFFFFF</td><td class="m">Section title</td></tr>
+        <tr><td>Help box text</td><td>Report it here and your agent…</td><td class="m num">14 / 22</td><td class="m">Regular 400</td><td class="m num">0</td><td class="m num">#CFE9CF</td><td class="m">Custom</td></tr>
+        <tr><td>Help box button</td><td>Open claim</td><td class="m num">14 / 22</td><td class="m">Regular 400</td><td class="m num">+0.14 px</td><td class="m num">#202B20</td><td class="m">Body M</td></tr>
+        <tr><td>Footer note</td><td>Sample data for a prototype…</td><td class="m num">13 / 20</td><td class="m">Regular 400</td><td class="m num">0</td><td class="m num">#6A6C6A</td><td class="m">Body S</td></tr>
+        <tr class="spec-g"><th colspan="7" scope="colgroup">Settings dialog</th></tr>
+        <tr><td>Dialog title</td><td>Settings</td><td class="m num">32 / 38</td><td class="m">Medium 500</td><td class="m num">−0.64 px</td><td class="m num">#191F1C</td><td class="m">H1</td></tr>
+        <tr><td>Menu item</td><td>General</td><td class="m num">16 / 24</td><td class="m">Medium 500</td><td class="m num">−0.08 px</td><td class="m num">#085950</td><td class="m">Body L, Medium</td></tr>
+        <tr><td>Group title</td><td>Alerts</td><td class="m num">16 / 24</td><td class="m">Semi Bold 600</td><td class="m num">−0.08 px</td><td class="m num">#012D28</td><td class="m">Body L, Semi Bold</td></tr>
+        <tr><td>Body text</td><td>Get a reminder before each of your policies…</td><td class="m num">15 / 22</td><td class="m">Regular 400</td><td class="m num">+0.14 px</td><td class="m num">#3D423E</td><td class="m">Custom</td></tr>
+        <tr><td>Checkbox label</td><td>Email · SMS</td><td class="m num">15 / 22</td><td class="m">Medium 500</td><td class="m num">+0.14 px</td><td class="m num">#191F1C</td><td class="m">Custom</td></tr>
+        <tr><td>Alert label</td><td>Alert 1</td><td class="m num">14 / 20</td><td class="m">Semi Bold, weight 550</td><td class="m num">+0.14 px</td><td class="m num">#085950</td><td class="m">Field label, +0.14 px</td></tr>
+        <tr><td>Footer note</td><td>Changes save automatically…</td><td class="m num">13 / 20</td><td class="m">Regular 400</td><td class="m num">+0.14 px</td><td class="m num">#6A6C6A</td><td class="m">Body S, +0.14 px</td></tr>
         </tbody></table></div>
 
         <h2 class="t-h2">Colour tokens and contrast</h2>
