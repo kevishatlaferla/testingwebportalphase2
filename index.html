@@ -969,7 +969,7 @@ kbd{font:500 12px/16px Inter,sans-serif;padding:2px 6px;border-radius:6px;backgr
             <tr><td class="m">H3</td><td><span class="t-h3">Comprehensive Cover</span></td><td class="m num">20 / 28</td><td class="m">Medium 500</td><td class="m num">−0.5 px</td><td>Card titles</td></tr>
             <tr><td class="m">Body L</td><td><span class="t-bl">18, Triq il-Kbira, Sliema, Malta</span></td><td class="m num">16 / 24</td><td class="m">Regular 400</td><td class="m num">−0.08 px</td><td>Field values, inputs (Figma "Body large")</td></tr>
             <tr><td class="m">Body M</td><td><span class="t-bm">Home insurance, renews 06 Oct 2027</span></td><td class="m num">14 / 22</td><td class="m">Regular 400</td><td class="m num">+0.14 px</td><td>Default text (Figma "Body default")</td></tr>
-            <tr><td class="m">Body S</td><td><span class="t-bs">Next payment 07 Dec 2026</span></td><td class="m num">13 / 20</td><td class="m">Regular 400</td><td class="m num">0</td><td>Secondary lines, tooltips</td></tr>
+            <tr><td class="m">Body S</td><td><span class="t-bs">Next payment 07 Jan 2027</span></td><td class="m num">13 / 20</td><td class="m">Regular 400</td><td class="m num">0</td><td>Secondary lines, tooltips</td></tr>
             <tr><td class="m">Label</td><td><span class="t-label">Open claim</span> · <span class="t-link" style="text-decoration:underline">Renew</span></td><td class="m num">14 / 20 · 14 / 22</td><td class="m">Medium 500 · link SemiBold 600</td><td class="m num">+0.21 px</td><td>Buttons, chips, tabs, terms (Figma "Title group", "Link default")</td></tr>
             <tr><td class="m">Caption</td><td><span class="t-cap num">06 Oct 2026 to 06 Oct 2027</span></td><td class="m num">12 / 16</td><td class="m">Medium 500</td><td class="m num">−0.24 px</td><td>Bar dates, card meta, timeline months (Figma "Notes")</td></tr>
           </tbody>
@@ -1021,7 +1021,7 @@ kbd{font:500 12px/16px Inter,sans-serif;padding:2px 6px;border-radius:6px;backgr
           <li>Section headings use H2 (22 px) instead of 18 px, for clearer hierarchy over the cards.</li>
           <li>The header search placeholder "Search for stocks and more" is now "Search policies, claims and documents".</li>
           <li>The hero uses the card's Remix "home-4-line" icon instead of Tabler "home", so the same icon can travel in the shared-element transition.</li>
-          <li>Dates read "DD Mon YYYY" with a leading zero (06 Nov 2026) everywhere, matching the Figma cards; timeline months read "Nov 2026". Amounts are €1,234.56. Days left are computed from the prototype date, so the hero reads 310, not 330.</li>
+          <li>Dates read "DD Mon YYYY" with a leading zero (06 Nov 2026) everywhere, matching the Figma cards; timeline months read "Nov 2026". Amounts are €1,234.56. Days left are computed from the prototype date, so the hero reads 300, not 330.</li>
           <li>Profile photos are replaced by initials, since sample screens shouldn't carry real people's photos.</li>
           <li>Policy details gains a right-hand column (payments, documents, help) and the duplicated "Property details" block holds property fields.</li>
           <li>Mid Gray #7d7d7d is kept for non-text only; secondary text uses Content Tertiary #6a6c6a to pass AA.</li>
@@ -1085,7 +1085,7 @@ kbd{font:500 12px/16px Inter,sans-serif;padding:2px 6px;border-radius:6px;backgr
 
         <div id="vCards" role="tabpanel" aria-labelledby="tabCards"></div>
         <div id="vTl" role="tabpanel" aria-labelledby="tabTl" hidden></div>
-        <p class="proto t-bs">Sample data for a prototype. Prototype date fixed at 30 Nov 2026.</p>
+        <p class="proto t-bs">Sample data for a prototype. Prototype date fixed at 10 Dec 2026.</p>
       </section>
 
       <!-- ============ POLICY DETAILS ============ -->
@@ -1183,7 +1183,7 @@ kbd{font:500 12px/16px Inter,sans-serif;padding:2px 6px;border-radius:6px;backgr
           <div class="p2-qa dock" id="p2Qa"></div>
         </section>
         <div id="p2Secs"></div>
-        <p class="proto t-bs">Sample data for a prototype. Prototype date fixed at 30 Nov 2026.</p>
+        <p class="proto t-bs">Sample data for a prototype. Prototype date fixed at 10 Dec 2026.</p>
       </section>
       <!-- policy details -->
       <section id="p2Det" hidden></section>
@@ -1205,7 +1205,7 @@ function ic(n,cls=''){const v=ICONS[n];if(!v)return '';
   return `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">${v[1]}</svg>`;}
 
 /* ---------- dates, money ---------- */
-const TODAY=new Date(2026,10,30);
+const TODAY=new Date(2026,11,10);
 const D=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const p2=n=>String(n).padStart(2,'0');
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -1277,8 +1277,8 @@ const PEOPLE={'hm-0047193':[['Ġużeppi Camilleri','Spouse'],['Luke Camilleri','
  'mt-0035107':[['Elena Cassar','Daughter, named driver']],
  'hm-0051264':[['Kristina Debono','Sister'],['Jake Debono','Nephew']]};
 /* Prototype 1: open claims (Prototype 2 keeps its own claim data) */
-const OPENC={'hm-0047193':[{ref:'CL-2026-0418',t:'Water damage, kitchen ceiling',d:'2026-11-12',amt:1850,st:'In progress',next:'An assessor visits on 03 Dec 2026.'},{ref:'CL-2026-0447',t:'Storm damage, roof terrace',d:'2026-11-24',amt:620,st:'Awaiting documents',next:'Upload photos of the damage so we can continue.'}],
- 'hl-0019455':[{ref:'CL-2026-0452',t:'Day-care procedure',d:'2026-11-20',amt:1240,st:'In review',next:'We’ll reply by 04 Dec 2026.'}]};
+const OPENC={'hm-0047193':[{ref:'CL-2026-0418',t:'Water damage, kitchen ceiling',d:'2026-11-12',amt:1850,st:'In progress',next:'An assessor visits on 15 Dec 2026.'},{ref:'CL-2026-0447',t:'Storm damage, roof terrace',d:'2026-11-24',amt:620,st:'Awaiting documents',next:'Upload photos of the damage so we can continue.'}],
+ 'hl-0019455':[{ref:'CL-2026-0452',t:'Day-care procedure',d:'2026-11-20',amt:1240,st:'In review',next:'We’ll reply by 17 Dec 2026.'}]};
 const plural1=n=>n===1?'1 open claim':`${n} open claims`;
 const initials=n=>n.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
 /* Prototype 1 policy icons: exported from the Figma icon collection (207:6400). Health uses heart-pulse-line so the set is all line icons. */
