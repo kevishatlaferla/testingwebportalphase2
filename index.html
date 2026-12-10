@@ -1102,10 +1102,10 @@ kbd{font:500 12px/16px Inter,sans-serif;padding:2px 6px;border-radius:6px;backgr
     <div class="qn-done" id="qnDone" hidden tabindex="-1">
       <span class="qn-ok" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"/></svg></span>
       <h3>Thank you</h3>
-      <p>Your email app should open with the answers addressed to kevish@laferla.com. Press <b>Send</b> there to finish.</p>
-      <div class="qn-acts"><a class="btn dark" id="qnMail" href="#" target="_blank" rel="noopener">Open email again</a><button class="btn line" type="button" id="qnCopy">Copy answers</button></div>
+      <p id="qnDoneP">Your answers have been saved.</p>
+      <div class="qn-acts" id="qnActs"><a class="btn dark" id="qnMail" href="#" target="_blank" rel="noopener">Open email again</a><button class="btn line" type="button" id="qnCopy">Copy answers</button></div>
     </div>
-    <footer class="qn-f" id="qnFoot"><p>Your answers are sent by email to the research team. Please don’t include your name.</p><button class="btn dark" type="submit">Submit</button></footer>
+    <footer class="qn-f" id="qnFoot"><p>Your answers are saved for the research team. Please don’t include your name.</p><button class="btn dark" type="submit" id="qnSubmit">Submit</button></footer>
   </form>
 </dialog>
 <!-- ============ PROTOTYPE 1: SETTINGS ============ -->
@@ -1840,6 +1840,8 @@ $('#contrast tbody').innerHTML=PAIRS.map(([n,f,b])=>{const r=ratio(f,b);return `
 
 /* ---------- questionnaire: 5 criteria, 5-point comparison, answers emailed via the mail app ---------- */
 const qnDlg=$('#qnDlg'),QN_TO='kevish@laferla.com';
+/* Google Sheet: paste the Apps Script web app URL (ends in /exec) here. While it is empty, Submit uses email instead. */
+const QN_SHEET_URL='';
 const QN_Q=['Finding a policy','Telling a policy’s status at a glance','Getting into a policy’s details','Understanding payments and renewal','Overall look and feel'];
 const QN_A=[['Prototype 1 much better',-2],['Prototype 1 better',-1],['About the same',0],['Prototype 2 better',1],['Prototype 2 much better',2]];
 let qnText='';
@@ -1852,7 +1854,7 @@ qnDlg.addEventListener('cancel',e=>{e.preventDefault();qnClose();});
 qnDlg.addEventListener('click',e=>{if(e.target===qnDlg)qnClose();});
 qnDlg.addEventListener('close',()=>$('#qnOpen').focus({preventScroll:true}));
 qnDlg.addEventListener('change',e=>{const f=e.target.closest('.qn-q');if(f){f.classList.remove('bad');if(!$$('.qn-q.bad').length)$('#qnErr').hidden=true;}});
-$('#qnForm').addEventListener('submit',e=>{e.preventDefault();
+$('#qnForm').addEventListener('submit',async e=>{e.preventDefault();if($('#qnSubmit').disabled)return;
   const ans=QN_Q.map((q,i)=>{const c=$(`input[name="qn${i}"]:checked`);return c?+c.value:null;});
   const miss=ans.map((a,i)=>a===null?i:-1).filter(i=>i>=0);
   $$('.qn-q').forEach((f,i)=>f.classList.toggle('bad',miss.includes(i)));
@@ -1863,7 +1865,15 @@ $('#qnForm').addEventListener('submit',e=>{e.preventDefault();
     `\n\nScale: -2 = Prototype 1 much better, 0 = about the same, +2 = Prototype 2 much better\nAverage: ${(ans.reduce((a,b)=>a+b,0)/ans.length).toFixed(1)}`;
   const href=`mailto:${QN_TO}?subject=${encodeURIComponent('Prototype questionnaire, '+code+', '+stamp)}&body=${encodeURIComponent(qnText)}`;
   $('#qnMail').href=href;
-  try{window.open(href,'_blank');}catch(_){}
+  let saved=false;
+  if(QN_SHEET_URL){const b=$('#qnSubmit');b.disabled=true;b.textContent='Saving…';
+    try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),12000);
+      /* text/plain + no-cors: Apps Script accepts it without a CORS preflight; the reply is opaque, so a network error is the only failure we can see */
+      await fetch(QN_SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({answers:ans,code:code==='No code'?'':code,source:location.host||'local'}),signal:ctl.signal});
+      clearTimeout(tm);saved=true;}catch(_){saved=false;}
+    b.disabled=false;b.textContent='Submit';}
+  if(saved){$('#qnDoneP').textContent='Your answers have been saved. You can close this window.';$('#qnActs').hidden=true;}
+  else{$('#qnDoneP').innerHTML=QN_SHEET_URL?'We couldn’t save your answers just now, so your email app should open with them addressed to kevish@laferla.com. Press <b>Send</b> there to finish.':'Your email app should open with the answers addressed to kevish@laferla.com. Press <b>Send</b> there to finish.';$('#qnActs').hidden=false;try{window.open(href,'_blank');}catch(_){}}
   $('#qnBody').hidden=true;$('#qnFoot').hidden=true;$('#qnDone').hidden=false;$('#qnDone').focus();});
 $('#qnCopy').addEventListener('click',()=>{try{navigator.clipboard.writeText(qnText).then(()=>toast('Answers copied'),()=>toast('Copy is blocked here'));}catch(_){toast('Copy is blocked here');}});
 

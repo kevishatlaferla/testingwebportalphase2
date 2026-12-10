@@ -107,3 +107,16 @@ A "Questionnaire" button under Test Prototype 2 on the start screen opens a five
 - overall look and feel
 
 There is also an optional participant code. Submit opens the mail app with the answers addressed to kevish@laferla.com, and the participant presses Send. A "Copy answers" fallback is included. The page cannot send email by itself.
+
+### Questionnaire responses in a Google Sheet
+
+`questionnaire/apps-script.gs` receives each questionnaire response and adds it as a row in a Google Sheet.
+
+1. Create a Google Sheet. Go to Extensions > Apps Script, replace the code with `apps-script.gs`, and save.
+2. Run `setup` once and allow access when asked.
+3. Go to Deploy > New deployment > Web app. Set "Execute as" to Me and "Who has access" to Anyone, then deploy.
+4. Put the Web app URL (it ends in `/exec`) in `QN_SHEET_URL` in `index.html`.
+
+The row columns are: Received, Participant code, the five criteria scores (-2 = Prototype 1 much better to +2 = Prototype 2 much better), Average, and Submitted from.
+
+Until `QN_SHEET_URL` is set, or if saving fails, Submit falls back to email (kevish@laferla.com).
