@@ -95,3 +95,15 @@ Each expired card has a close button next to its Expired label. A closed card st
 - Open claims: a count next to the Active chip on Triplex Penthouse (2) and In Patient & Day-Care (1), with a tooltip. Clicking the count opens the policy at its new collapsible Claims section.
 - Sorting no longer offers "Name A to Z".
 - Settings: rebuilt the Alerts switch. It was clashing with the design-notes swatch class.
+
+## Questionnaire (10 Dec 2026)
+
+A "Questionnaire" button under Test Prototype 2 on the start screen opens a five-question comparison. Each criterion is rated on a 5-point scale from "Prototype 1 much better" (-2) to "Prototype 2 much better" (+2):
+
+- finding a policy
+- telling a policy status at a glance
+- getting into a policy details
+- understanding payments and renewal
+- overall look and feel
+
+There is also an optional participant code. Submit opens the mail app with the answers addressed to kevish@laferla.com, and the participant presses Send. A "Copy answers" fallback is included. The page cannot send email by itself.

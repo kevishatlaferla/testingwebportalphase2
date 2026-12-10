@@ -519,6 +519,46 @@ kbd{font:500 12px/16px Inter,sans-serif;padding:2px 6px;border-radius:6px;backgr
 }
 
 
+/* ---------- questionnaire (opened from the start screen) ---------- */
+.qn{width:min(760px,calc(100vw - 32px));max-height:calc(100vh - 32px);padding:0;border:0;border-radius:var(--r-24);background:#fff;color:var(--text);box-shadow:var(--elev-3);overflow:hidden}
+.qn::backdrop{background:rgba(1,45,40,.42);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.qn[open]{animation:setIn 300ms var(--ease-out)}
+.qn.closing{animation:setOut 180ms ease-in forwards}
+.qn-in{display:flex;flex-direction:column;max-height:calc(100vh - 32px)}
+.qn-h{display:flex;justify-content:space-between;gap:16px;padding:28px 32px 16px;border-bottom:1px solid #ececec}
+.qn-h h2{font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.3px;color:var(--forest)}
+.qn-lead{margin-top:4px;font-size:15px;line-height:22px;color:var(--text-2)}
+.qn-h .set-x{position:static;flex:none;margin:-6px -8px 0 0}
+.qn-body{overflow:auto;padding:20px 32px 8px}
+.qn-code{display:flex;align-items:center;gap:12px;margin-bottom:8px;font-size:14px;line-height:20px;font-weight:550;color:var(--teal)}
+.qn-code small{font-weight:400;color:var(--text-3)}
+.qn-code input{width:160px;height:40px;padding:0 12px;border:1px solid #d1d5db;border-radius:10px;font:500 15px/22px Inter,system-ui,sans-serif;color:var(--ink)}
+.qn-code input:focus-visible{outline:none;box-shadow:var(--focus);border-color:var(--cyan)}
+.qn-q{margin:0;padding:18px 0 20px;border:0;border-top:1px solid #ececec;min-width:0}
+.qn-q legend{float:left;width:100%;padding:0;font-size:16px;line-height:24px;font-weight:600;color:var(--ink)}
+.qn-q legend span{margin-right:8px;color:var(--text-3);font-weight:500}
+.qn-q.bad legend{color:#b01212}
+.qn-scale{clear:both;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding-top:12px}
+.qn-o{position:relative}
+.qn-o input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.qn-o span{display:flex;align-items:center;justify-content:center;min-height:56px;padding:8px 10px;border:1px solid #d1d5db;border-radius:12px;background:#fff;text-align:center;font-size:13px;line-height:18px;font-weight:500;color:var(--text);transition:background var(--dur-fast) ease,border-color var(--dur-fast) ease,color var(--dur-fast) ease,box-shadow var(--dur-fast) ease}
+.qn-o:hover span{background:var(--surface-2)}
+.qn-o input:checked+span{background:var(--forest);border-color:var(--forest);color:#fff}
+.qn-o.mid input:checked+span{background:var(--teal);border-color:var(--teal)}
+.qn-o input:focus-visible+span{box-shadow:var(--focus)}
+.qn-q.bad .qn-o span{border-color:rgba(176,18,18,.45)}
+.qn-err{margin:4px 0 12px;font-size:14px;line-height:20px;color:#b01212}
+.qn-f{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 32px 24px;border-top:1px solid #ececec}
+.qn-f p{font-size:13px;line-height:20px;color:var(--text-3)}
+.qn-f .btn{flex:none;min-width:140px;height:44px}
+.qn-done{padding:40px 32px 36px;text-align:center;outline:none}
+.qn-ok{width:56px;height:56px;margin:0 auto 16px;border-radius:50%;background:var(--mint);color:var(--forest);display:grid;place-items:center;font-size:28px}
+.qn-done h3{font-size:24px;line-height:32px;font-weight:600;color:var(--forest)}
+.qn-done p{max-width:440px;margin:8px auto 0;font-size:15px;line-height:22px;color:var(--text-2)}
+.qn-acts{display:flex;justify-content:center;gap:12px;margin-top:24px}
+.qn-acts .btn{flex:none;height:44px;text-decoration:none}
+@media (max-width:640px){.qn-scale{grid-template-columns:minmax(0,1fr)}.qn-o span{min-height:44px}.qn-h,.qn-body,.qn-f{padding-left:20px;padding-right:20px}.qn-f{flex-direction:column;align-items:stretch}}
+
 /* ---------- Prototype 1: Settings (General), layout from the reference settings dialogs ---------- */
 .set{width:min(1040px,calc(100vw - 48px));height:min(760px,calc(100vh - 48px));max-width:none;max-height:none;padding:0;border:0;border-radius:var(--r-24);background:#fff;color:var(--text);box-shadow:var(--elev-3);overflow:hidden}
 .set::backdrop{background:rgba(1,45,40,.42);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
@@ -900,6 +940,7 @@ kbd{font:500 12px/16px Inter,sans-serif;padding:2px 6px;border-radius:6px;backgr
       <div class="st-btns">
         <button class="btn dark" type="button" id="testP1">Test Prototype 1</button>
         <button class="btn line" type="button" id="testP2">Test Prototype 2</button>
+        <button class="btn line" type="button" id="qnOpen" aria-haspopup="dialog" aria-controls="qnDlg">Questionnaire</button>
       </div>
     </div>
     <a class="st-notes" href="#design-notes">Prototype 1 design notes</a>
@@ -1048,6 +1089,25 @@ kbd{font:500 12px/16px Inter,sans-serif;padding:2px 6px;border-radius:6px;backgr
     </main>
   </div>
 </div>
+<!-- ============ QUESTIONNAIRE (start screen) ============ -->
+<dialog class="qn" id="qnDlg" aria-labelledby="qnT">
+  <form class="qn-in" id="qnForm" novalidate>
+    <header class="qn-h"><div><h2 id="qnT">Compare the two prototypes</h2><p class="qn-lead">For each point, choose which prototype did it better.</p></div>
+      <button class="set-x" type="button" id="qnClose" aria-label="Close questionnaire"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"/></svg></button></header>
+    <div class="qn-body" id="qnBody">
+      <label class="qn-code"><span>Participant code <small>(optional)</small></span><input type="text" id="qnCode" autocomplete="off" placeholder="For example P03" maxlength="12"></label>
+      <div id="qnQs"></div>
+      <p class="qn-err" id="qnErr" role="alert" hidden></p>
+    </div>
+    <div class="qn-done" id="qnDone" hidden tabindex="-1">
+      <span class="qn-ok" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"/></svg></span>
+      <h3>Thank you</h3>
+      <p>Your email app should open with the answers addressed to kevish@laferla.com. Press <b>Send</b> there to finish.</p>
+      <div class="qn-acts"><a class="btn dark" id="qnMail" href="#" target="_blank" rel="noopener">Open email again</a><button class="btn line" type="button" id="qnCopy">Copy answers</button></div>
+    </div>
+    <footer class="qn-f" id="qnFoot"><p>Your answers are sent by email to the research team. Please don’t include your name.</p><button class="btn dark" type="submit">Submit</button></footer>
+  </form>
+</dialog>
 <!-- ============ PROTOTYPE 1: SETTINGS ============ -->
 <dialog class="set" id="setDlg" aria-labelledby="setT">
   <div class="set-in">
@@ -1777,6 +1837,35 @@ const PAIRS=[['White on Sentiment Positive (Active chip)','#ffffff','#107c10'],[
 $('#contrast tbody').innerHTML=PAIRS.map(([n,f,b])=>{const r=ratio(f,b);return `<tr><td><span style="display:inline-block;padding:2px 8px;border-radius:6px;background:${b};color:${f};margin-right:8px;box-shadow:inset 0 0 0 1px var(--line)">Aa</span>${n}</td><td class="num">${r.toFixed(2)}:1</td><td>${r>=4.5?'<span class="ok">Pass</span>':'<span class="bad">Fail</span>, non-text only'}</td></tr>`;}).join('');
 
 
+
+/* ---------- questionnaire: 5 criteria, 5-point comparison, answers emailed via the mail app ---------- */
+const qnDlg=$('#qnDlg'),QN_TO='kevish@laferla.com';
+const QN_Q=['Finding a policy','Telling a policy’s status at a glance','Getting into a policy’s details','Understanding payments and renewal','Overall look and feel'];
+const QN_A=[['Prototype 1 much better',-2],['Prototype 1 better',-1],['About the same',0],['Prototype 2 better',1],['Prototype 2 much better',2]];
+let qnText='';
+function qnRender(){$('#qnQs').innerHTML=QN_Q.map((q,i)=>`<fieldset class="qn-q" id="qnq${i}"><legend><span class="num">${i+1}.</span>${q}</legend><div class="qn-scale">${QN_A.map(([l,v])=>`<label class="qn-o${v===0?' mid':''}"><input type="radio" name="qn${i}" value="${v}" required><span>${l}</span></label>`).join('')}</div></fieldset>`).join('');}
+function qnOpen(){qnRender();$('#qnForm').reset();$('#qnErr').hidden=true;$('#qnBody').hidden=false;$('#qnFoot').hidden=false;$('#qnDone').hidden=true;qnDlg.classList.remove('closing');qnDlg.showModal();$('#qnCode').focus();}
+function qnClose(){if(!qnDlg.open||qnDlg.classList.contains('closing'))return;const done=()=>{qnDlg.classList.remove('closing');qnDlg.close();};if(reduce())done();else{qnDlg.classList.add('closing');setTimeout(done,180);}}
+$('#qnOpen').addEventListener('click',qnOpen);
+$('#qnClose').addEventListener('click',qnClose);
+qnDlg.addEventListener('cancel',e=>{e.preventDefault();qnClose();});
+qnDlg.addEventListener('click',e=>{if(e.target===qnDlg)qnClose();});
+qnDlg.addEventListener('close',()=>$('#qnOpen').focus({preventScroll:true}));
+qnDlg.addEventListener('change',e=>{const f=e.target.closest('.qn-q');if(f){f.classList.remove('bad');if(!$$('.qn-q.bad').length)$('#qnErr').hidden=true;}});
+$('#qnForm').addEventListener('submit',e=>{e.preventDefault();
+  const ans=QN_Q.map((q,i)=>{const c=$(`input[name="qn${i}"]:checked`);return c?+c.value:null;});
+  const miss=ans.map((a,i)=>a===null?i:-1).filter(i=>i>=0);
+  $$('.qn-q').forEach((f,i)=>f.classList.toggle('bad',miss.includes(i)));
+  if(miss.length){$('#qnErr').textContent=miss.length===1?'Please answer question '+(miss[0]+1)+'.':'Please answer questions '+miss.map(i=>i+1).join(', ')+'.';$('#qnErr').hidden=false;$(`#qnq${miss[0]} input`).focus();return;}
+  const now=new Date(),code=$('#qnCode').value.trim().replace(/[^\w -]/g,'')||'No code',stamp=`${fmt(now)} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+  const lab=v=>QN_A.find(a=>a[1]===v)[0];
+  qnText=`MyInsure prototype questionnaire\nParticipant: ${code}\nSubmitted: ${stamp}\n\n`+QN_Q.map((q,i)=>`${i+1}. ${q.replace('’',"'")}: ${lab(ans[i])} (${ans[i]>0?'+':''}${ans[i]})`).join('\n')+
+    `\n\nScale: -2 = Prototype 1 much better, 0 = about the same, +2 = Prototype 2 much better\nAverage: ${(ans.reduce((a,b)=>a+b,0)/ans.length).toFixed(1)}`;
+  const href=`mailto:${QN_TO}?subject=${encodeURIComponent('Prototype questionnaire, '+code+', '+stamp)}&body=${encodeURIComponent(qnText)}`;
+  $('#qnMail').href=href;
+  try{window.open(href,'_blank');}catch(_){}
+  $('#qnBody').hidden=true;$('#qnFoot').hidden=true;$('#qnDone').hidden=false;$('#qnDone').focus();});
+$('#qnCopy').addEventListener('click',()=>{try{navigator.clipboard.writeText(qnText).then(()=>toast('Answers copied'),()=>toast('Copy is blocked here'));}catch(_){toast('Copy is blocked here');}});
 
 /* ---------- Prototype 1: Settings (General) ---------- */
 const setDlg=$('#setDlg'),UNITS={day:['day','days',90],week:['week','weeks',12],month:['month','months',6]};
