@@ -8,8 +8,7 @@
  *      Execute as: Me.  Who has access: Anyone.  Deploy.
  *   4. Copy the Web app URL (it ends in /exec) and send it to Claude so the prototype can post to it.
  *
- * Scores: -2 = Prototype 1 much better, -1 = Prototype 1 better, 0 = About the same,
- *         +1 = Prototype 2 better, +2 = Prototype 2 much better.
+ * Scores: -1 = Prototype 1, 0 = No difference, +1 = Prototype 2.
  * Only a participant code is stored, never a name.
  */
 const SHEET_NAME = 'Responses';
@@ -26,7 +25,7 @@ function setup() {
   const sh = sheet_();
   sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold');
   sh.setFrozenRows(1);
-  sh.getRange(1, 3).setNote('Scores: -2 = Prototype 1 much better, 0 = About the same, +2 = Prototype 2 much better');
+  sh.getRange(1, 3).setNote('Scores: -1 = Prototype 1, 0 = No difference, +1 = Prototype 2');
   sh.getRange('A:A').setNumberFormat('dd mmm yyyy hh:mm');
 }
 

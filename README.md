@@ -117,6 +117,8 @@ There is also an optional participant code. Submit opens the mail app with the a
 3. Go to Deploy > New deployment > Web app. Set "Execute as" to Me and "Who has access" to Anyone, then deploy.
 4. Put the Web app URL (it ends in `/exec`) in `QN_SHEET_URL` in `index.html`.
 
-The row columns are: Received, Participant code, the five criteria scores (-2 = Prototype 1 much better to +2 = Prototype 2 much better), Average, and Submitted from.
+The row columns are: Received, Participant code, the five criteria scores (-1 = Prototype 1, 0 = No difference, +1 = Prototype 2), Average, and Submitted from.
 
 Until `QN_SHEET_URL` is set, or if saving fails, Submit falls back to email (kevish@laferla.com).
+
+Update (10 Dec 2026): each question is now worded as a question ("Which prototype made it easier to...") with three choices, Prototype 1, No difference and Prototype 2, shown with small thumbnails of each prototype.
