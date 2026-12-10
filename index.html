@@ -1302,7 +1302,7 @@ function toast(msg){toastEl.innerHTML=ic('checkbox-circle-line')+'<span></span>'
 
 /* ---------- stats ---------- */
 function renderStats(){
-  const a=P.filter(p=>p.status==='active').length,x=P.filter(p=>p.status==='expiring').length,c=P.reduce((n,p)=>n+p.claims.length,0);
+  const a=P.filter(p=>p.status==='active').length,x=P.filter(p=>p.status==='expiring').length,c=P.reduce((n,p)=>n+(OPENC[p.id]||[]).length,0);
   $('#stats').innerHTML=`
    <div class="stat glow dock-item"><span class="s-ic mint">${ic('shield-line')}</span><p class="t-label lbl">Active</p><p class="t-display val num">${a}</p><a href="#overview" class="t-link" data-toast="Buying a policy isn't part of this prototype">Purchase</a></div>
    <div class="stat dock-item"><span class="s-ic yel">${ic('shield-line')}</span><p class="t-label lbl">Expiring</p><p class="t-display val num">${x}</p><a href="#overview" class="t-link" data-act="renew">Renew</a></div>
@@ -1387,7 +1387,7 @@ function events(p){const ev=[];
   if(p.freq===12&&p.s>=R0)ev[0]={k:'start',d:p.s,t:'Policy started, annual premium paid',amt:p.inst};
   const up=p.status!=='expired'&&p.left<=60;
   ev.push({k:'ren',d:p.e,t:p.status==='expired'?'Policy ended':'Renewal due',up,gone:p.status==='expired'});
-  p.claims.forEach(c=>ev.push({k:'claim',d:D(c.d),t:c.t,amt:c.amt,note:c.st}));
+  (OPENC[p.id]||[]).forEach(c=>ev.push({k:'claim',d:D(c.d),t:'Claim opened: '+c.t,amt:c.amt,note:c.st}));
   return ev.filter(x=>x.d<R1);}
 function renderTl(animate){
   const prevX=$('#tlBs')?$('#tlBs').scrollLeft:null;
