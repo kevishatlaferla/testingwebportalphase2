@@ -1841,7 +1841,7 @@ $('#contrast tbody').innerHTML=PAIRS.map(([n,f,b])=>{const r=ratio(f,b);return `
 /* ---------- questionnaire: 5 criteria, 5-point comparison, answers emailed via the mail app ---------- */
 const qnDlg=$('#qnDlg'),QN_TO='kevish@laferla.com';
 /* Google Sheet: paste the Apps Script web app URL (ends in /exec) here. While it is empty, Submit uses email instead. */
-const QN_SHEET_URL='';
+const QN_SHEET_URL='https://script.google.com/macros/s/AKfycbzi-RP6PJDEIsLqHWWKiV4GVtOUpiF-4csP1hDXVOhd-OO_84ayuPlme-WZLPn3s7d1ew/exec';
 const QN_Q=['Finding a policy','Telling a policy’s status at a glance','Getting into a policy’s details','Understanding payments and renewal','Overall look and feel'];
 const QN_A=[['Prototype 1 much better',-2],['Prototype 1 better',-1],['About the same',0],['Prototype 2 better',1],['Prototype 2 much better',2]];
 let qnText='';
